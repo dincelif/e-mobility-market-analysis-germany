@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Managementbericht Elektromobilität</title>
+
+<style>
+@page {
+    size: A4;
+    margin: 18mm 17mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #222;
+    margin: 0;
+}
+
+/* Überschriften */
+h1 {
+    font-size: 22pt;
+    color: #17365D;
+    margin: 0 0 16px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+h2 {
+    font-size: 16pt;
+    color: #1F4E79;
+    margin: 24px 0 9px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 12pt;
+    color: #365F91;
+    margin: 17px 0 7px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+/* Absätze möglichst zusammenhalten */
+p {
+    margin: 7px 0 10px;
+    orphans: 3;
+    widows: 3;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Listen */
+ul {
+    margin: 8px 0 14px;
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 5px;
+    orphans: 2;
+    widows: 2;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Tabellen */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 8.5pt;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 6px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background-color: #D9EAF7;
+    color: #17365D;
+    font-weight: bold;
+}
+
+/* Hervorhebungen */
+strong {
+    color: #17365D;
+}
+
+code {
+    font-size: 8.5pt;
+}
+
+/* Druckoptimierung */
+@media print {
+
+    h1, h2, h3 {
+        break-after: avoid-page;
+        page-break-after: avoid;
+    }
+
+    p {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    table {
+        break-inside: auto;
+        page-break-inside: auto;
+        font-size: 8pt;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+<h1>Managementbericht: Elektromobilität in Deutschland</h1><p><strong>Analysezeiträume:</strong> BEV-Markt 2021–2025 · Ladeinfrastruktur 2022–2026 · Wettbewerbsvergleich mit Schwerpunkt 2024/2025</p><p><strong>Datengrundlage:</strong> Übergebene Python-Analyseergebnisse. Der Ist- beziehungsweise Prognosestatus der Ladeinfrastrukturwerte für 2026 ist nicht dokumentiert.</p><h2>1. Management Summary</h2><ul><li><strong>BEV-Markt 2025 über dem Niveau von 2023:</strong> Die Neuzulassungen steigen gegenüber 2024 um <strong>164.533 Fahrzeuge beziehungsweise 43,23 % auf 545.142</strong>. Gegenüber 2023 beträgt das Plus <strong>20.923 Fahrzeuge beziehungsweise 3,99 %</strong>. Die Erholung geht damit über einen reinen Vorjahreseffekt hinaus.</li><li><strong>Auch der Marktanteil bestätigt die Erholung:</strong> Der BEV-Anteil erreicht 2025 <strong>19,08 %</strong>, nach <strong>13,51 %</strong> im Jahr 2024 und <strong>18,43 %</strong> im Jahr 2023. Der Anstieg gegenüber 2024 beträgt <strong>5,57 Prozentpunkte</strong>.</li><li><strong>Ladeinfrastruktur wächst weiter, mit unterschiedlicher Dynamik:</strong> Die ausgewiesene Gesamtzahl der Ladepunkte steigt von <strong>59.660 im Jahr 2022 auf 197.728 im Jahr 2026</strong>. Seit 2024 sinken sowohl die jährlichen Wachstumsraten als auch die absoluten Gesamtzuwächse. Bei Schnellladepunkten nehmen die absoluten jährlichen Zuwächse dagegen weiter zu.</li><li><strong>Schnellladen gewinnt strukturell an Gewicht:</strong> Der Schnellladeanteil steigt im ausgewiesenen Zeitraum von <strong>15,56 % auf 25,24 %</strong>, entsprechend <strong>9,68 Prozentpunkten</strong>. Daraus lassen sich jedoch keine Aussagen über Auslastung oder Wirtschaftlichkeit ableiten.</li><li><strong>Wettbewerbspositionen entwickeln sich deutlich auseinander:</strong> VW gewinnt 2025 Volumen und Marktanteil. BMW steigert die Zulassungen, verliert aber Marktanteil. Tesla verzeichnet trotz wachsendem BEV-Markt einen deutlichen Rückgang. BYD wächst mit <strong>301,55 %</strong> besonders stark, bleibt mit <strong>11.167 Zulassungen</strong> jedoch der kleinste der vier betrachteten Anbieter.</li></ul><p><strong>Managementimplikation:</strong> Absatz- und Kapazitätsplanung sollten die Erholung berücksichtigen, aber nicht allein die hohe Wachstumsrate von 2025 fortschreiben. Infrastruktur- und Wettbewerbsentscheidungen erfordern zusätzliche Informationen zu Nachfrage, regionaler Auslastung, Ertrag und Datenstatus.</p><h2>2. BEV-Marktentwicklung</h2><h3>Entwicklung der Neuzulassungen und Marktanteile</h3><table><thead><tr><th>Jahr</th><th>BEV-Neuzulassungen</th><th>Absolute Veränderung zum Vorjahr</th><th>Veränderung zum Vorjahr</th><th>BEV-Marktanteil</th><th>Marktanteilsveränderung zum Vorjahr</th></tr></thead><tbody><tr><td>2021</td><td>355.961</td><td>—</td><td>—</td><td>13,58 %</td><td>—</td></tr><tr><td>2022</td><td>470.559</td><td>+114.598</td><td>+32,19 %</td><td>17,75 %</td><td>+4,17 Prozentpunkte</td></tr><tr><td>2023</td><td>524.219</td><td>+53.660</td><td>+11,40 %</td><td>18,43 %</td><td>+0,68 Prozentpunkte</td></tr><tr><td>2024</td><td>380.609</td><td>−143.610</td><td>−27,40 %</td><td>13,51 %</td><td>−4,92 Prozentpunkte</td></tr><tr><td>2025</td><td>545.142</td><td>+164.533</td><td>+43,23 %</td><td>19,08 %</td><td>+5,57 Prozentpunkte</td></tr></tbody></table><h3>Wachstums-, Rückgangs- und Erholungsphasen</h3><p><strong>Datenbefund – Wachstum 2021 bis 2023:</strong> Die BEV-Neuzulassungen steigen zunächst deutlich. Bereits 2023 schwächt sich die Dynamik jedoch ab: Sowohl der absolute Zuwachs als auch die prozentuale Wachstumsrate liegen unter 2022. Gleichzeitig nimmt der Marktanteil weiter zu.</p><p><strong>Datenbefund – Rückgang 2024:</strong> Mit einem Verlust von 143.610 Neuzulassungen und 4,92 Prozentpunkten Marktanteil betrifft der Rückgang sowohl das absolute Volumen als auch die relative Position von BEV im Fahrzeugmarkt. Der Marktanteil von 13,51 % liegt unter dem Wert von 2021.</p><p><strong>Datenbefund – Erholung 2025:</strong> Das Zulassungsvolumen erreicht mit 545.142 Fahrzeugen den höchsten Wert der betrachteten Zeitreihe. Auch der Marktanteil liegt mit 19,08 % über allen zuvor ausgewiesenen Jahreswerten.</p><h3>Ausdrücklicher Vergleich: 2025 gegenüber 2024 und 2023</h3><table><thead><tr><th>Kennzahl</th><th>2025 gegenüber 2024</th><th>2025 gegenüber 2023</th></tr></thead><tbody><tr><td>Absolute Veränderung der BEV-Neuzulassungen</td><td>+164.533</td><td>+20.923</td></tr><tr><td>Prozentuale Veränderung</td><td>+43,23 %</td><td>+3,99 %</td></tr><tr><td>BEV-Marktanteile im Vergleich</td><td>19,08 % gegenüber 13,51 %</td><td>19,08 % gegenüber 18,43 %</td></tr><tr><td>Übergebene Marktanteilsveränderung</td><td>+5,57 Prozentpunkte</td><td>Nicht separat ausgewiesen</td></tr></tbody></table><p><strong>Interpretation:</strong> Die Erholung 2025 ist auch gegenüber 2023 eindeutig erkennbar: Sowohl Zulassungszahl als auch Marktanteil liegen höher. Das Volumenplus gegenüber 2023 fällt allerdings wesentlich geringer aus als gegenüber dem schwachen Jahr 2024. Die Wachstumsrate von 43,23 % sollte daher nicht als Beleg für eine dauerhaft gleich hohe Marktdynamik verwendet werden.</p><p>Über den gesamten Zeitraum 2021–2025 steigen die BEV-Neuzulassungen um <strong>189.181 Fahrzeuge beziehungsweise 53,15 %</strong>. Dies belegt einen positiven mehrjährigen Volumentrend, jedoch keinen kontinuierlichen Wachstumspfad. Ursachen für die zwischenzeitlichen Veränderungen sind in den Daten nicht enthalten.</p><h2>3. Ladeinfrastruktur</h2><h3>Entwicklung aller Ladepunkte</h3><table><thead><tr><th>Jahr</th><th>Ladepunkte</th><th>Absoluter Zuwachs zum Vorjahr</th><th>Wachstum zum Vorjahr</th></tr></thead><tbody><tr><td>2022</td><td>59.660</td><td>—</td><td>—</td></tr><tr><td>2023</td><td>82.351</td><td>+22.691</td><td>+38,03 %</td></tr><tr><td>2024</td><td>130.936</td><td>+48.585</td><td>+59,00 %</td></tr><tr><td>2025</td><td>165.698</td><td>+34.762</td><td>+26,55 %</td></tr><tr><td>2026*</td><td>197.728</td><td>+32.030</td><td>+19,33 %</td></tr></tbody></table><h3>Entwicklung der Schnellladepunkte</h3><table><thead><tr><th>Jahr</th><th>Schnellladepunkte</th><th>Absoluter Zuwachs zum Vorjahr</th><th>Wachstum zum Vorjahr</th><th>Schnellladeanteil</th><th>Anteilsveränderung zum Vorjahr</th></tr></thead><tbody><tr><td>2022</td><td>9.285</td><td>—</td><td>—</td><td>15,56 %</td><td>—</td></tr><tr><td>2023</td><td>13.073</td><td>+3.788</td><td>+40,80 %</td><td>15,87 %</td><td>+0,31 Prozentpunkte</td></tr><tr><td>2024</td><td>24.810</td><td>+11.737</td><td>+89,78 %</td><td>18,95 %</td><td>+3,08 Prozentpunkte</td></tr><tr><td>2025</td><td>36.650</td><td>+11.840</td><td>+47,72 %</td><td>22,12 %</td><td>+3,17 Prozentpunkte</td></tr><tr><td>2026*</td><td>49.901</td><td>+13.251</td><td>+36,16 %</td><td>25,24 %</td><td>+3,12 Prozentpunkte</td></tr></tbody></table><p><em>Der Ist- beziehungsweise Prognosestatus der Werte für 2026 ist nicht eindeutig dokumentiert.</em></p><h3>Wachstumstempo und absoluter Ausbau</h3><p><strong>Datenbefund:</strong> Die Gesamtzahl der Ladepunkte steigt über die ausgewiesene Zeitreihe um <strong>231,42 %</strong>. Der stärkste jährliche Zuwachs wird 2024 mit 48.585 Ladepunkten und 59,00 % erreicht. Danach sinken sowohl die prozentualen Wachstumsraten als auch die absoluten jährlichen Zuwächse. Die Gesamtzahl der Ladepunkte steigt dennoch weiter.</p><p>Bei Schnellladepunkten ergibt sich ein anderes Muster: Die Wachstumsrate sinkt nach 2024 von 89,78 % auf 47,72 % und anschließend auf ausgewiesene 36,16 %. Gleichzeitig steigen die absoluten Zuwächse von 11.737 über 11.840 auf 13.251.</p><p><strong>Interpretation:</strong> Sinkende Wachstumsraten bedeuten bei Schnellladepunkten somit keinen Rückgang des absoluten jährlichen Ausbaus. Bei allen Ladepunkten zusammen ist dagegen nach 2024 sowohl eine relative als auch eine absolute Verlangsamung des Zuwachses erkennbar.</p><h3>Zunehmende Bedeutung des Schnellladens</h3><p>Die Zahl der Schnellladepunkte wächst im ausgewiesenen Zeitraum um <strong>437,44 %</strong> und damit stärker als die Gesamtzahl der Ladepunkte. Der Schnellladeanteil steigt von <strong>15,56 % auf 25,24 %</strong>, entsprechend <strong>9,68 Prozentpunkten</strong>. Auch ohne den hinsichtlich seines Status unklaren Wert für 2026 ist die Verschiebung anhand des Anteils von 22,12 % im Jahr 2025 erkennbar.</p><p><strong>Strategische Einordnung:</strong> Schnellladen gewinnt innerhalb der erfassten Infrastruktur an Gewicht. Dies begründet einen vertieften Prüfbedarf für entsprechende Angebote und Partnerschaften, aber noch keine Investitionsentscheidung.</p><p>Aus der Anzahl der Ladepunkte allein sind <strong>keine belastbaren Aussagen über Auslastung, regionale Verteilung oder Wirtschaftlichkeit</strong> möglich. Ebenso fehlen Angaben zu Ladeleistung, Verfügbarkeit, Energieabsatz und Kosten. Ein ursächlicher Zusammenhang zwischen Infrastrukturausbau und BEV-Zulassungsentwicklung ist mit den vorliegenden Daten nicht nachgewiesen.</p><h2>4. Wettbewerbsanalyse</h2><p>Die Herstelleranteile beziehen sich auf den BEV-Markt. Als Vergleichsmaßstab dient dessen Wachstum von <strong>43,23 % im Jahr 2025</strong>.</p><h3>Zulassungen und Wachstum</h3><table><thead><tr><th>Hersteller</th><th>Zulassungen 2023</th><th>Zulassungen 2024</th><th>Zulassungen 2025</th><th>Absolute Veränderung 2024/2025</th><th>Wachstum 2024/2025</th></tr></thead><tbody><tr><td>VW</td><td>70.628</td><td>62.108</td><td>102.339</td><td>+40.231</td><td>+64,78 %</td></tr><tr><td>BMW</td><td>40.420</td><td>42.066</td><td>51.878</td><td>+9.812</td><td>+23,33 %</td></tr><tr><td>Tesla</td><td>63.685</td><td>37.574</td><td>19.390</td><td>−18.184</td><td>−48,40 %</td></tr><tr><td>BYD</td><td>Nicht vorhanden</td><td>2.781</td><td>11.167</td><td>+8.386</td><td>+301,55 %</td></tr></tbody></table><h3>Marktanteile und Vergleich mit dem Gesamtmarktwachstum</h3><table><thead><tr><th>Hersteller</th><th>BEV-Marktanteil 2024</th><th>BEV-Marktanteil 2025</th><th>Marktanteilsveränderung</th><th>Wachstumsdifferenz zum BEV-Gesamtmarkt</th></tr></thead><tbody><tr><td>VW</td><td>16,32 %</td><td>18,77 %</td><td>+2,45 Prozentpunkte</td><td>+21,55 Prozentpunkte</td></tr><tr><td>BMW</td><td>11,05 %</td><td>9,52 %</td><td>−1,53 Prozentpunkte</td><td>−19,90 Prozentpunkte</td></tr><tr><td>Tesla</td><td>9,87 %</td><td>3,56 %</td><td>−6,31 Prozentpunkte</td><td>−91,62 Prozentpunkte</td></tr><tr><td>BYD</td><td>0,73 %</td><td>2,05 %</td><td>+1,32 Prozentpunkte</td><td>+258,32 Prozentpunkte</td></tr></tbody></table><p><strong>Abgrenzung:</strong> Die Wachstumsdifferenz beschreibt den Abstand zwischen Herstellerwachstum und BEV-Gesamtmarktwachstum. Sie ist <strong>keine Marktanteilsveränderung</strong>. Beide Kennzahlen werden getrennt und gemäß den übergebenen Python-Ergebnissen ausgewiesen.</p><h3>Differenzierte Herstellerbewertung</h3><p><strong>VW – deutlicher Ausbau der Position:</strong></p><p>VW erreicht 2025 mit 102.339 Zulassungen die größte absolute Position unter den vier betrachteten Herstellern. Das Wachstum von 64,78 % liegt über dem BEV-Gesamtmarkt. Der Marktanteil steigt von 16,32 % auf 18,77 %. Auch das Zulassungsniveau von 2023 wird übertroffen. Die Daten zeigen somit sowohl eine Volumenerholung als auch einen relativen Positionsgewinn.</p><p><strong>BMW – Volumenwachstum bei Marktanteilsverlust:</strong></p><p>BMW steigert die Zulassungen 2025 um 9.812 auf 51.878 Fahrzeuge. Das Wachstum von 23,33 % bleibt jedoch hinter dem BEV-Gesamtmarkt zurück. Deshalb sinkt der Marktanteil trotz steigender Zulassungen von 11,05 % auf 9,52 %. Die absolute Entwicklung ist positiv, die relative Wettbewerbsposition schwächt sich hingegen ab.</p><p><strong>Tesla – Rückgang gegen den Markttrend:</strong></p><p>Tesla verliert 2025 gegenüber 2024 insgesamt 18.184 Zulassungen beziehungsweise 48,40 %, während der BEV-Gesamtmarkt wächst. Der Marktanteil sinkt um 6,31 Prozentpunkte auf 3,56 %. Die Zulassungszahlen liegen bereits 2024 unter 2023 und gehen 2025 erneut zurück. Damit zeigt die Reihe eine anhaltende Abschwächung innerhalb des betrachteten Zeitraums. Ursachen lassen sich daraus nicht ableiten.</p><p><strong>BYD – höchste relative Dynamik auf kleiner Ausgangsbasis:</strong></p><p>BYD erhöht die Zulassungen von 2.781 auf 11.167 Fahrzeuge. Das Wachstum von 301,55 % ist deutlich höher als bei den anderen betrachteten Herstellern. Der Marktanteil steigt von 0,73 % auf 2,05 %. Trotz dieser Dynamik bleibt BYD nach Zulassungen der kleinste der vier Anbieter. Zudem liegt der absolute Zuwachs von 8.386 Fahrzeugen unter demjenigen von BMW und VW. Die hohe relative Wachstumsrate darf daher nicht mit einer bereits führenden absoluten Marktposition gleichgesetzt werden.</p><p><strong>Datenlücke:</strong> Für BYD fehlt der Wert für 2023. Eine Aussage zur Entwicklung 2023–2025 oder dazu, ob 2025 eine Erholung gegenüber 2023 darstellt, ist nicht möglich. Die vier Hersteller bilden außerdem keinen vollständigen Wettbewerbsüberblick ab.</p><h2>5. Chancen und Risiken</h2><p>Die folgenden strategischen Implikationen sind <strong>Interpretationen beziehungsweise Prüfannahmen</strong>, keine zusätzlich belegten Ursachen oder Prognosen.</p><table><thead><tr><th>Bereich</th><th>Belegter Datenbefund</th><th>Mögliche Chance</th><th>Risiko beziehungsweise Einschränkung</th></tr></thead><tbody><tr><td>BEV-Nachfrage</td><td>2025 liegen Zulassungen und Marktanteil über 2023 und 2024.</td><td>Absatz- und Angebotsplanung können die wieder höhere Marktgröße berücksichtigen.</td><td>Der Rückgang 2024 zeigt Schwankungen; eine kontinuierliche Fortschreibung ist nicht belegt.</td></tr><tr><td>Ladeinfrastruktur</td><td>Die Zahl der Ladepunkte steigt in allen ausgewiesenen Jahren.</td><td>Ein wachsender Infrastrukturumfang kann Ansatzpunkte für Ladeangebote und Kooperationen bieten.</td><td>Lokaler Bedarf und wirtschaftliche Tragfähigkeit sind ohne Standort- und Nutzungsdaten offen.</td></tr><tr><td>Schnellladen</td><td>Der Anteil steigt von 15,56 % auf ausgewiesene 25,24 %.</td><td>Schnellladeangebote verdienen eine vertiefte strategische Prüfung.</td><td>Anteilswachstum belegt weder ausreichende Auslastung noch attraktive Renditen; der Status von 2026 ist unklar.</td></tr><tr><td>Wettbewerbsposition</td><td>VW und BYD gewinnen Marktanteile; BMW und Tesla verlieren Anteile.</td><td>Differenzierte Wettbewerbsbeobachtung kann Portfolio- und Vertriebsprioritäten unterstützen.</td><td>Gesamtmarktwachstum allein schützt einzelne Anbieter nicht vor relativen oder absoluten Verlusten.</td></tr><tr><td>Wachstumsbewertung</td><td>BYD wächst um 301,55 %, erreicht aber 11.167 Zulassungen.</td><td>Frühzeitige Beobachtung eines dynamischen Wettbewerbers ist sinnvoll.</td><td>Hohe Prozentraten auf kleiner Basis können bei isolierter Betrachtung zu einer Überschätzung der absoluten Position führen.</td></tr></tbody></table><h2>6. Handlungsempfehlungen</h2><table><thead><tr><th>Empfehlung</th><th>Datenbefund</th><th>Umsetzung</th></tr></thead><tbody><tr><td><strong>Kurzfristig: Absatz- und Kapazitätsplanung mit mehreren Nachfrageszenarien aktualisieren.</strong></td><td>Auf −27,40 % im Jahr 2024 folgen +43,23 % im Jahr 2025; gegenüber 2023 beträgt das Plus 3,99 %.</td><td>Controlling und Vertrieb sollten Planannahmen sowohl gegen 2024 als auch gegen 2023 spiegeln. Bestands-, Beschaffungs- und Kapazitätsentscheidungen zusätzlich an aktuellen Auftragseingängen und Beständen ausrichten.</td></tr><tr><td><strong>Kurzfristig: Volumen und Marktanteil im Wettbewerbsdashboard getrennt steuern.</strong></td><td>BMW gewinnt 9.812 Zulassungen, verliert aber 1,53 Prozentpunkte Marktanteil.</td><td>Im monatlichen Reporting Zulassungen, absolute Veränderung, Wachstum, Marktanteil und Marktanteilsveränderung separat darstellen. Wachstumsdifferenzen ausdrücklich als eigene Kennzahl kennzeichnen.</td></tr><tr><td><strong>Kurzfristig: Herstellerbezogene Vertriebs- und Portfolioanalysen priorisieren.</strong></td><td>VW gewinnt 40.231 Zulassungen; Tesla verliert 18.184; BYD wächst von kleiner Basis um 301,55 %.</td><td>Die unterschiedlichen Entwicklungen durch zusätzliche Modell-, Preis-, Kanal- und Ertragsdaten untersuchen. Erst danach herstellerspezifische Vertriebs- oder Sortimentsmaßnahmen festlegen.</td></tr><tr><td><strong>Kurzfristig: Datenfreigabe und Quellenklärung vor der nächsten Planungsrunde abschließen.</strong></td><td>Qualitätsstatus „nicht OK“, eine Warnung und fehlender BYD-Wert 2023; Status der Infrastrukturwerte 2026 ungeklärt.</td><td>Verantwortliche Stelle für Quellen, Stichtage, Definitionen und Ist-/Prognosekennzeichnung benennen. Fehlende Werte nur durch belegte Nachlieferungen ergänzen, nicht schätzen.</td></tr><tr><td><strong>Strategischer Prüfauftrag: Schnellladeoptionen standortbezogen bewerten.</strong></td><td>Der Schnellladeanteil steigt bereits bis 2025 auf 22,12 %; die absoluten jährlichen Schnellladezuwächse nehmen weiter zu.</td><td>Zunächst Standort-Shortlist und Pilotkonzepte erstellen. Vor einer Investitionsfreigabe Auslastung, Wettbewerb, Netzanschluss, Investitions- und Betriebskosten sowie Erlöse prüfen.</td></tr><tr><td><strong>Strategischer Prüfauftrag: Infrastrukturwachstum durch ein Wirtschaftlichkeitsmonitoring ergänzen.</strong></td><td>Die Gesamtzahl der Ladepunkte wächst weiter, während die jährlichen Zuwächse nach 2024 sinken.</td><td>Ladepunktzahlen um regionale Abdeckung, Verfügbarkeit, Energieabsatz, Auslastung und Deckungsbeiträge ergänzen. Investitionen nicht allein aus nationalen Wachstumsraten ableiten.</td></tr></tbody></table><h2>7. Datenqualität und Einschränkungen</h2><h3>Ergebnis der übergebenen Qualitätsprüfung</h3><table><thead><tr><th>Prüfmerkmal</th><th>Ergebnis</th></tr></thead><tbody><tr><td>BEV-Datensätze</td><td>5</td></tr><tr><td>Ladeinfrastruktur-Datensätze</td><td>5</td></tr><tr><td>Betrachtete Wettbewerber</td><td>4</td></tr><tr><td>Erkannte Fehler</td><td>0</td></tr><tr><td>Warnungen</td><td>1</td></tr><tr><td>Qualitätsstatus <code>Datenqualitaet_OK</code></td><td><code>false</code> – nicht OK</td></tr><tr><td>Dokumentierte Warnung</td><td>BYD: Wert für 2023 fehlt.</td></tr></tbody></table><p><strong>Eine Fehlerzahl von null bedeutet nicht automatisch eine vollständige Datengrundlage.</strong> Die Prüfung enthält ausdrücklich eine Warnung und weist den Qualitätsstatus als nicht OK aus. Zudem ist der Umfang der durchgeführten Prüfungen nicht dokumentiert.</p><h3>Wesentliche Einschränkungen</h3><ul><li><strong>Fehlender BYD-Wert für 2023:</strong> Eine vollständige herstellerübergreifende Analyse für 2023–2025 ist nicht möglich. Der fehlende Wert wurde nicht geschätzt.</li><li><strong>Unvollständige Wettbewerbsabdeckung:</strong> Die Daten umfassen VW, BMW, Tesla und BYD. Aussagen zur gesamten Wettbewerbsstruktur oder zu nicht enthaltenen Herstellern sind damit nicht möglich.</li><li><strong>Unterschiedliche Beobachtungszeiträume:</strong> Die BEV-Reihe umfasst 2021–2025, die Infrastrukturreihe 2022–2026. Für 2026 liegt kein entsprechender BEV-Zulassungswert vor.</li><li><strong>Unklarer Status von 2026:</strong> Es ist nicht ersichtlich, ob die Ladeinfrastrukturwerte für 2026 Ist-Werte, Prognosen oder Planwerte sind. Sie werden deshalb nicht als gesichert realisierte Entwicklung eingeordnet.</li><li><strong>Quellen und Erhebungsstichtage fehlen:</strong> Die übergebenen Daten enthalten keine dokumentierten Originalquellen oder genauen Stichtage. Vergleichbarkeit, Aktualität und mögliche unterjährige Abgrenzungen können daher nicht abschließend beurteilt werden.</li><li><strong>Keine Ursachen- oder Rentabilitätsanalyse möglich:</strong> Angaben etwa zu Preisen, Modellen, Förderbedingungen, regionaler Nachfrage, Ladeauslastung und Kosten fehlen. Ursachen für Marktveränderungen sowie belastbare Investitionsrenditen lassen sich daraus nicht bestimmen.</li><li><strong>Begrenzte methodische Dokumentation:</strong> Definitionen und Erfassungsgrenzen der Ladepunkte sowie die genaue Abgrenzung der Herstellerdaten sind nicht näher erläutert.</li></ul><h3>Umgang mit Kennzahlen</h3><p>Alle ausgewiesenen berechneten Kennzahlen wurden unverändert aus den übergebenen Python-Ergebnissen übernommen und lediglich im deutschen Zahlenformat dargestellt. Zusätzliche Kennzahlen wurden nicht berechnet. Prozentuale Veränderungen und Prozentpunktveränderungen werden getrennt ausgewiesen; die dargestellten Marktanteilsveränderungen stimmen mit den auf zwei Nachkommastellen angezeigten Einzelwerten überein.</p><p><strong>Gesamtbewertung:</strong> Die Daten ermöglichen eine deskriptive Einordnung von Markterholung, Infrastrukturausbau und unterschiedlichen Wettbewerbsentwicklungen. Für weitreichende Investitions- und Kapazitätsentscheidungen müssen insbesondere Quellen, Stichtage, der Status der Werte für 2026 sowie operative Nachfrage- und Wirtschaftlichkeitsdaten ergänzt werden.</p>
+</body>
+</html>

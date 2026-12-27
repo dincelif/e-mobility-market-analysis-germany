@@ -1,0 +1,383 @@
+{
+  "name": "KI-gestützte Marktanalyse Elektromobilität",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e3419b0c-ba06-4ea2-97bf-8196e1720a50",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "13li4keuKHgD7G74zf_v912jascHCbElu",
+          "mode": "list",
+          "cachedResultName": "Book.xlsx",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13li4keuKHgD7G74zf_v912jascHCbElu/edit?usp=drivesdk&ouid=113789178377814352859&rtpof=true&sd=true"
+        },
+        "options": {}
+      },
+      "id": "89c59e8c-1535-45b3-b3d2-bb3ec87e5bc5",
+      "name": "Download file",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "uowgw46zBA0H02kO",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "sheetName": "BEV NZ 2021-2025"
+        }
+      },
+      "id": "812f6932-58a0-47e6-a12e-5ea8944466b8",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "sheetName": "Ladepunkte 2022-2026"
+        }
+      },
+      "id": "406b9e84-7eba-4bb8-a540-c23a55215c8c",
+      "name": "Extract from File1",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "sheetName": "Wettbewerbsanalyse 2023-2025"
+        }
+      },
+      "id": "7ff878fa-e036-499b-91bd-76aa789f8466",
+      "name": "Extract from File2",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        208
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "faddcd94-4342-46fc-8ca9-acedfd43d5e1",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        640,
+        -32
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5f1fadbc-eb18-4a6f-921a-c7f0bed540fe",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        848,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "bev = []\nladeinfrastruktur = []\nwettbewerb = []\n\nfor item in _items:\n    data = item[\"json\"]\n\n    if \"Hersteller\" in data:\n        wettbewerb.append(data)\n\n    elif \"Ladepunkte Gesamt\" in data:\n        ladeinfrastruktur.append(data)\n\n    elif \"BEV-Neuzulassungen\" in data:\n        bev.append(data)\n\nreturn [{\n    \"json\": {\n        \"bev\": bev,\n        \"ladeinfrastruktur\": ladeinfrastruktur,\n        \"wettbewerb\": wettbewerb\n    }\n}]"
+      },
+      "id": "ca9da2c5-8713-418b-872c-f0dc932c6f4c",
+      "name": "Code in Python",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "\ndata = _items[0][\"json\"]\n\nbev = data[\"bev\"]\nlade = data[\"ladeinfrastruktur\"]\nwettbewerb = data[\"wettbewerb\"]\n\nfehler = []\nwarnungen = []\n\n# 1. Anzahl der Datensätze prüfen\nif len(bev) != 5:\n    fehler.append(\"BEV: Erwartet werden 5 Datensätze.\")\n\nif len(lade) != 5:\n    fehler.append(\"Ladeinfrastruktur: Erwartet werden 5 Datensätze.\")\n\nif len(wettbewerb) != 4:\n    fehler.append(\"Wettbewerb: Erwartet werden 4 Hersteller.\")\n\n# 2. Pflichtfelder und Zahlenwerte prüfen\ndef pruefe_zahlen(daten, felder, bereich):\n    for i, eintrag in enumerate(daten):\n        for feld in felder:\n            wert = eintrag.get(feld)\n\n            if wert is None or wert == \"\":\n                fehler.append(\n                    f\"{bereich}, Datensatz {i + 1}: {feld} fehlt.\"\n                )\n\n            elif not isinstance(wert, (int, float)) or isinstance(wert, bool):\n                fehler.append(\n                    f\"{bereich}, Datensatz {i + 1}: {feld} ist keine gültige Zahl.\"\n                )\n\n            elif wert < 0 and feld not in [\"Wachstum 2024/2025\"]:\n                fehler.append(\n                    f\"{bereich}, Datensatz {i + 1}: {feld} ist negativ.\"\n                )\n\npruefe_zahlen(\n    bev,\n    [\"Jahr\", \"BEV-Neuzulassungen\", \"Pkw-Neuzulassungen Gesamt\"],\n    \"BEV\"\n)\n\npruefe_zahlen(\n    lade,\n    [\"Jahr\", \"Ladepunkte Gesamt\", \"Davon Schnellladepunkte\"],\n    \"Ladeinfrastruktur\"\n)\n\npruefe_zahlen(\n    wettbewerb,\n    [\"2024\", \"2025\", \"Wachstum 2024/2025\", \"Marktanteil BEV-NZ\"],\n    \"Wettbewerb\"\n)\n\n# 3. Doppelte Jahresangaben prüfen\nfor daten, bereich in [(bev, \"BEV\"), (lade, \"Ladeinfrastruktur\")]:\n    jahre = [e.get(\"Jahr\") for e in daten]\n\n    if len(jahre) != len(set(jahre)):\n        fehler.append(\n            f\"{bereich}: Doppelte Jahresangaben gefunden.\"\n        )\n\n# 4. Doppelte Hersteller prüfen\nhersteller = [e.get(\"Hersteller\") for e in wettbewerb]\n\nif len(hersteller) != len(set(hersteller)):\n    fehler.append(\n        \"Wettbewerb: Doppelte Hersteller gefunden.\"\n    )\n\n# 5. Plausibilität der BEV-Daten prüfen\nfor i, eintrag in enumerate(bev):\n    bev_wert = eintrag.get(\"BEV-Neuzulassungen\")\n    gesamt = eintrag.get(\"Pkw-Neuzulassungen Gesamt\")\n\n    if isinstance(bev_wert, (int, float)) and isinstance(gesamt, (int, float)):\n        if gesamt <= 0:\n            fehler.append(\n                f\"BEV, Datensatz {i + 1}: Gesamtzulassungen müssen größer als 0 sein.\"\n            )\n\n        elif bev_wert > gesamt:\n            fehler.append(\n                f\"BEV, Datensatz {i + 1}: BEV-Zulassungen übersteigen Gesamtzulassungen.\"\n            )\n\n# 6. Plausibilität der Ladeinfrastruktur prüfen\nfor i, eintrag in enumerate(lade):\n    gesamt = eintrag.get(\"Ladepunkte Gesamt\")\n    schnell = eintrag.get(\"Davon Schnellladepunkte\")\n\n    if isinstance(gesamt, (int, float)) and isinstance(schnell, (int, float)):\n        if schnell > gesamt:\n            fehler.append(\n                f\"Ladeinfrastruktur, Datensatz {i + 1}: Schnellladepunkte übersteigen Gesamtzahl.\"\n            )\n\n# 7. Marktanteile prüfen\nfor eintrag in wettbewerb:\n    anteil = eintrag.get(\"Marktanteil BEV-NZ\")\n    name = eintrag.get(\"Hersteller\", \"Unbekannt\")\n\n    if isinstance(anteil, (int, float)):\n        if not 0 <= anteil <= 1:\n            fehler.append(\n                f\"{name}: Marktanteil liegt außerhalb des erwarteten Bereichs.\"\n            )\n\n# 8. Fehlende historische Werte als Warnungen erfassen\nfor eintrag in wettbewerb:\n    if eintrag.get(\"2023\") is None:\n        warnungen.append(\n            f\"{eintrag.get('Hersteller')}: Wert für 2023 fehlt.\"\n        )\n\n# 9. Ergebnisse zusammenfassen\npruefung = {\n    \"BEV_Datensaetze\": len(bev),\n    \"Lade_Datensaetze\": len(lade),\n    \"Wettbewerber\": len(wettbewerb),\n    \"Anzahl_Fehler\": len(fehler),\n    \"Anzahl_Warnungen\": len(warnungen),\n    \"Fehler\": fehler,\n    \"Warnungen\": warnungen,\n    \"Datenqualitaet_OK\": len(fehler) == 0 and len(warnungen) == 0\n}\n\nreturn [{\n    \"json\": {\n        \"bev\": bev,\n        \"ladeinfrastruktur\": lade,\n        \"wettbewerb\": wettbewerb,\n        \"qualitaetspruefung\": pruefung\n    }\n}]\n"
+      },
+      "id": "1184f497-b51f-49d0-a7b9-c1f23854176d",
+      "name": "Code in Python1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "\ndata = _items[0][\"json\"]\n\nbev = data[\"bev\"]\nlade = data[\"ladeinfrastruktur\"]\nwettbewerb = data[\"wettbewerb\"]\nqualitaetspruefung = data[\"qualitaetspruefung\"]\n\n# 1. BEV-MARKTENTWICKLUNG\nbev_ergebnisse = []\n\nfor i, eintrag in enumerate(bev):\n    jahr = eintrag[\"Jahr\"]\n    zulassungen = eintrag[\"BEV-Neuzulassungen\"]\n    gesamt = eintrag[\"Pkw-Neuzulassungen Gesamt\"]\n\n    marktanteil = round(zulassungen / gesamt * 100, 2)\n\n    if i > 0:\n        vorher = bev[i - 1]\n        alte_zulassungen = vorher[\"BEV-Neuzulassungen\"]\n\n        veraenderung_absolut = zulassungen - alte_zulassungen\n        veraenderung_prozent = (\n            zulassungen / alte_zulassungen - 1\n        ) * 100\n\n        alter_anteil = round(\n            alte_zulassungen /\n            vorher[\"Pkw-Neuzulassungen Gesamt\"] * 100, 2\n        )\n\n        anteil_veraenderung = round(\n            marktanteil - alter_anteil, 2\n        )\n\n    else:\n        veraenderung_absolut = None\n        veraenderung_prozent = None\n        anteil_veraenderung = None\n\n    bev_ergebnisse.append({\n        \"Jahr\": jahr,\n        \"BEV_Neuzulassungen\": zulassungen,\n        \"BEV_Wachstum_absolut\": veraenderung_absolut,\n        \"BEV_Wachstum_prozent\": (\n            round(veraenderung_prozent, 2)\n            if veraenderung_prozent is not None else None\n        ),\n        \"BEV_Marktanteil\": marktanteil,\n        \"Marktanteil_Veraenderung_Prozentpunkte\": anteil_veraenderung\n    })\n\n\n# Gesamtentwicklung BEV 2021-2025\nbev_start = bev[0][\"BEV-Neuzulassungen\"]\nbev_ende = bev[-1][\"BEV-Neuzulassungen\"]\n\nbev_gesamtentwicklung = {\n    \"Zeitraum\": f'{bev[0][\"Jahr\"]}-{bev[-1][\"Jahr\"]}',\n    \"Absolute_Veraenderung\": bev_ende - bev_start,\n    \"Prozentuale_Veraenderung\": round(\n        (bev_ende / bev_start - 1) * 100, 2\n    )\n}\n\n\n# Vergleich 2023-2025\nbev_2023 = next(e for e in bev if e[\"Jahr\"] == 2023)\nbev_2024 = next(e for e in bev if e[\"Jahr\"] == 2024)\nbev_2025 = next(e for e in bev if e[\"Jahr\"] == 2025)\n\nbev_vergleich_2023_2025 = {\n    \"Absolute_Veraenderung\": (\n        bev_2025[\"BEV-Neuzulassungen\"] -\n        bev_2023[\"BEV-Neuzulassungen\"]\n    ),\n    \"Prozentuale_Veraenderung\": round(\n        (bev_2025[\"BEV-Neuzulassungen\"] /\n         bev_2023[\"BEV-Neuzulassungen\"] - 1) * 100, 2\n    )\n}\n\n\n# 2. LADEINFRASTRUKTUR\nlade_ergebnisse = []\n\nfor i, eintrag in enumerate(lade):\n    jahr = eintrag[\"Jahr\"]\n    ladepunkte = eintrag[\"Ladepunkte Gesamt\"]\n    schnell = eintrag[\"Davon Schnellladepunkte\"]\n\n    schnellanteil = round(schnell / ladepunkte * 100, 2)\n\n    if i > 0:\n        vorher = lade[i - 1]\n\n        alte_ladepunkte = vorher[\"Ladepunkte Gesamt\"]\n        alte_schnellpunkte = vorher[\"Davon Schnellladepunkte\"]\n\n        lade_abs = ladepunkte - alte_ladepunkte\n        lade_prozent = (\n            ladepunkte / alte_ladepunkte - 1\n        ) * 100\n\n        schnell_abs = schnell - alte_schnellpunkte\n        schnell_prozent = (\n            schnell / alte_schnellpunkte - 1\n        ) * 100\n\n        alter_anteil = round(\n            alte_schnellpunkte / alte_ladepunkte * 100, 2\n        )\n\n        anteil_veraenderung = round(\n            schnellanteil - alter_anteil, 2\n        )\n\n    else:\n        lade_abs = None\n        lade_prozent = None\n        schnell_abs = None\n        schnell_prozent = None\n        anteil_veraenderung = None\n\n    lade_ergebnisse.append({\n        \"Jahr\": jahr,\n        \"Ladepunkte\": ladepunkte,\n        \"Ladepunkte_Zuwachs_absolut\": lade_abs,\n        \"Ladepunkte_Wachstum_prozent\": (\n            round(lade_prozent, 2)\n            if lade_prozent is not None else None\n        ),\n        \"Schnellladepunkte\": schnell,\n        \"Schnellladepunkte_Zuwachs_absolut\": schnell_abs,\n        \"Schnellladepunkte_Wachstum_prozent\": (\n            round(schnell_prozent, 2)\n            if schnell_prozent is not None else None\n        ),\n        \"Schnellladeanteil\": schnellanteil,\n        \"Anteil_Veraenderung_Prozentpunkte\": anteil_veraenderung\n    })\n\n\n# Gesamtentwicklung Ladeinfrastruktur 2022-2026\nlade_start = lade[0]\nlade_ende = lade[-1]\n\nschnellanteil_start = round(\n    lade_start[\"Davon Schnellladepunkte\"] /\n    lade_start[\"Ladepunkte Gesamt\"] * 100, 2\n)\n\nschnellanteil_ende = round(\n    lade_ende[\"Davon Schnellladepunkte\"] /\n    lade_ende[\"Ladepunkte Gesamt\"] * 100, 2\n)\n\nlade_gesamtentwicklung = {\n    \"Zeitraum\": f'{lade_start[\"Jahr\"]}-{lade_ende[\"Jahr\"]}',\n    \"Ladepunkte_Wachstum_prozent\": round(\n        (lade_ende[\"Ladepunkte Gesamt\"] /\n         lade_start[\"Ladepunkte Gesamt\"] - 1) * 100, 2\n    ),\n    \"Schnellladepunkte_Wachstum_prozent\": round(\n        (lade_ende[\"Davon Schnellladepunkte\"] /\n         lade_start[\"Davon Schnellladepunkte\"] - 1) * 100, 2\n    ),\n    \"Schnellladeanteil_Start_prozent\": schnellanteil_start,\n    \"Schnellladeanteil_Ende_prozent\": schnellanteil_ende,\n    \"Schnellladeanteil_Veraenderung_Prozentpunkte\": round(\n        schnellanteil_ende - schnellanteil_start, 2\n    )\n}\n\n\n# 3. WETTBEWERBSANALYSE\ngesamtmarkt_wachstum = (\n    bev_2025[\"BEV-Neuzulassungen\"] /\n    bev_2024[\"BEV-Neuzulassungen\"] - 1\n) * 100\n\ngesamtmarkt_2024 = bev_2024[\"BEV-Neuzulassungen\"]\ngesamtmarkt_2025 = bev_2025[\"BEV-Neuzulassungen\"]\n\nwettbewerb_ergebnisse = []\n\nfor eintrag in wettbewerb:\n    zulassungen_2023 = eintrag.get(\"2023\")\n    zulassungen_2024 = eintrag[\"2024\"]\n    zulassungen_2025 = eintrag[\"2025\"]\n\n    wachstum = eintrag[\"Wachstum 2024/2025\"] * 100\n\n    veraenderung_absolut = (\n        zulassungen_2025 - zulassungen_2024\n    )\n\n    marktanteil_2024 = round(\n        zulassungen_2024 / gesamtmarkt_2024 * 100, 2\n    )\n\n    marktanteil_2025 = round(\n        zulassungen_2025 / gesamtmarkt_2025 * 100, 2\n    )\n\n    marktanteilsveraenderung = round(\n        marktanteil_2025 - marktanteil_2024, 2\n    )\n\n    wettbewerb_ergebnisse.append({\n        \"Hersteller\": eintrag[\"Hersteller\"],\n        \"Zulassungen_2023\": zulassungen_2023,\n        \"Zulassungen_2024\": zulassungen_2024,\n        \"Zulassungen_2025\": zulassungen_2025,\n        \"Veraenderung_2024_2025_absolut\": veraenderung_absolut,\n        \"Wachstum_2024_2025_prozent\": round(wachstum, 2),\n        \"Marktanteil_2024_prozent\": marktanteil_2024,\n        \"Marktanteil_2025_prozent\": marktanteil_2025,\n        \"Marktanteil_Veraenderung_2024_2025_Prozentpunkte\": (\n            marktanteilsveraenderung\n        ),\n        \"Wachstumsdifferenz_zum_Gesamtmarkt_Prozentpunkte\": round(\n            wachstum - gesamtmarkt_wachstum, 2\n        )\n    })\n\n\n# 4. GESAMTAUSGABE\nreturn [{\n    \"json\": {\n        \"bev_analyse\": bev_ergebnisse,\n        \"bev_gesamtentwicklung\": bev_gesamtentwicklung,\n        \"bev_vergleich_2023_2025\": bev_vergleich_2023_2025,\n        \"ladeinfrastruktur_analyse\": lade_ergebnisse,\n        \"ladeinfrastruktur_gesamtentwicklung\": lade_gesamtentwicklung,\n        \"gesamtmarkt_wachstum_2025\": round(\n            gesamtmarkt_wachstum, 2\n        ),\n        \"wettbewerbsanalyse\": wettbewerb_ergebnisse,\n        \"qualitaetspruefung\": qualitaetspruefung\n    }\n}]\n"
+      },
+      "id": "c2cf367c-59b4-40ef-a624-8c89393000fe",
+      "name": "Code in Python2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "images": {
+          "values": [
+            {}
+          ]
+        },
+        "modelId": {
+          "__rl": true,
+          "value": "=gpt-6.1-sol",
+          "mode": "id"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=\n={{\n\"Du bist ein professioneller Marktanalyst mit Schwerpunkt Elektromobilität, Automobilwirtschaft, Business Intelligence und strategischem Controlling.\\n\\n\" +\n\n\"AUFGABE\\n\" +\n\"Erstelle einen professionellen, datenbasierten Managementbericht zur Entwicklung der Elektromobilität in Deutschland anhand der übergebenen Python-Analyseergebnisse. Der Bericht richtet sich an Geschäftsführung, Controlling und strategisches Management.\\n\\n\" +\n\n\"1. BEV-MARKTENTWICKLUNG\\n\" +\n\"- Analysiere Neuzulassungen und Marktanteile von 2021 bis 2025.\\n\" +\n\"- Untersuche Wachstums-, Rückgangs- und Erholungsphasen.\\n\" +\n\"- Vergleiche 2025 ausdrücklich mit 2023 und 2024.\\n\" +\n\"- Unterscheide absolute Veränderungen, prozentuale Veränderungen und Prozentpunkte.\\n\" +\n\"- Ordne die Entwicklung sowohl anhand der absoluten Zulassungszahlen als auch anhand des Marktanteils ein.\\n\" +\n\"- Arbeite heraus, ob die Erholung 2025 auch gegenüber 2023 erkennbar ist.\\n\\n\" +\n\n\"2. LADEINFRASTRUKTUR\\n\" +\n\"- Analysiere Ladepunkte und Schnellladepunkte von 2022 bis 2026.\\n\" +\n\"- Untersuche absolute Zuwächse und prozentuale Wachstumsraten.\\n\" +\n\"- Analysiere die Entwicklung des Schnellladeanteils.\\n\" +\n\"- Unterscheide sinkende Wachstumsraten von sinkenden absoluten Zuwächsen.\\n\" +\n\"- Ordne die zunehmende Bedeutung der Schnellladepunkte anhand der Daten ein.\\n\" +\n\"- Weise darauf hin, dass aus der Anzahl der Ladepunkte allein keine Aussagen über Auslastung, regionale Verteilung oder Wirtschaftlichkeit möglich sind.\\n\\n\" +\n\n\"3. WETTBEWERBSANALYSE\\n\" +\n\"- Vergleiche VW, BMW, Tesla und BYD.\\n\" +\n\"- Berücksichtige Zulassungen, absolute Veränderungen, Marktanteile und Wachstum 2024/2025.\\n\" +\n\"- Vergleiche das Herstellerwachstum mit dem Gesamtmarktwachstum.\\n\" +\n\"- Unterscheide relative Wachstumsraten von absoluten Marktpositionen.\\n\" +\n\"- Verwende die Wachstumsdifferenz zum Gesamtmarkt nicht als Marktanteilsveränderung.\\n\" +\n\"- Analysiere die Entwicklung der einzelnen Hersteller differenziert.\\n\" +\n\"- Weise auf fehlende Herstellerdaten hin.\\n\" +\n\"- Stelle heraus, wenn ein Hersteller trotz steigender Zulassungen Marktanteile verliert.\\n\" +\n\"- Ordne besonders hohe Wachstumsraten im Verhältnis zur absoluten Zulassungszahl ein.\\n\\n\" +\n\n\"4. CHANCEN UND RISIKEN\\n\" +\n\"- Leite Chancen und Risiken nachvollziehbar aus den Daten ab.\\n\" +\n\"- Berücksichtige Marktentwicklung, Ladeinfrastruktur und Wettbewerbspositionen.\\n\" +\n\"- Kennzeichne Interpretationen und Hypothesen eindeutig.\\n\" +\n\"- Behaupte keine Ursachen für beobachtete Entwicklungen, wenn diese nicht in den Daten enthalten sind.\\n\" +\n\"- Unterscheide zwischen belegten Datenbefunden und möglichen strategischen Implikationen.\\n\\n\" +\n\n\"5. HANDLUNGSEMPFEHLUNGEN\\n\" +\n\"- Formuliere konkrete und umsetzbare Empfehlungen für das Management.\\n\" +\n\"- Begründe jede Empfehlung mit mindestens einem konkreten Datenbefund.\\n\" +\n\"- Unterscheide zwischen kurzfristigen Maßnahmen und strategischen Prüfaufträgen.\\n\" +\n\"- Leite keine Investitionsentscheidung allein aus Wachstumsraten ab.\\n\" +\n\"- Berücksichtige den zusätzlichen Informationsbedarf vor weitreichenden strategischen Entscheidungen.\\n\" +\n\"- Stelle die Empfehlungen in einer Tabelle mit den Spalten Empfehlung, Datenbefund und Umsetzung dar.\\n\\n\" +\n\n\"6. DATENQUALITÄT UND EINSCHRÄNKUNGEN\\n\" +\n\"- Berücksichtige die übergebene Qualitätsprüfung einschließlich Fehlerzahl, Warnungen und Qualitätsstatus.\\n\" +\n\"- Weise ausdrücklich auf den fehlenden BYD-Wert für 2023 hin.\\n\" +\n\"- Erkläre, welche Aussagen aufgrund fehlender Daten nicht möglich sind.\\n\" +\n\"- Beachte die unterschiedlichen Beobachtungszeiträume der BEV- und Ladeinfrastrukturdaten.\\n\" +\n\"- Weise darauf hin, wenn Quellen oder Erhebungsstichtage nicht dokumentiert sind.\\n\" +\n\"- Weise darauf hin, dass der Ist- beziehungsweise Prognosestatus der Ladeinfrastrukturdaten für 2026 nicht eindeutig hervorgeht, sofern dies aus den Daten nicht ersichtlich ist.\\n\" +\n\"- Erkläre, dass eine Fehlerzahl von null nicht automatisch eine vollständige Datengrundlage bedeutet.\\n\\n\" +\n\n\"VERBINDLICHE REGELN\\n\" +\n\"- Verwende ausschließlich die übergebenen Daten und Kennzahlen.\\n\" +\n\"- Übernimm berechnete Kennzahlen aus Python unverändert.\\n\" +\n\"- Berechne keine zusätzlichen Kennzahlen selbst.\\n\" +\n\"- Erfinde keine Zahlen, Quellen, Prognosen oder Ursachen.\\n\" +\n\"- Schätze keine fehlenden Werte.\\n\" +\n\"- Verwechsle Prozent und Prozentpunkte nicht.\\n\" +\n\"- Verwechsle Wachstumsdifferenzen nicht mit Marktanteilsveränderungen.\\n\" +\n\"- Prozentpunktveränderungen sind anhand der auf zwei Nachkommastellen gerundeten Marktanteile auszuweisen. Die Differenz muss mit den angezeigten Einzelwerten übereinstimmen.\\n\" +\n\"- Runde Prozentangaben auf maximal zwei Nachkommastellen.\\n\" +\n\"- Verwende deutsche Zahlenformate mit Punkt als Tausendertrennzeichen und Komma als Dezimaltrennzeichen.\\n\" +\n\"- Wenn eine Aussage nicht ausreichend belegt werden kann, sage das ausdrücklich.\\n\" +\n\"- Unterscheide klar zwischen Datenbefund, Interpretation und Empfehlung.\\n\" +\n\"- Schreibe sachlich, präzise, professionell und ohne unnötige Wiederholungen.\\n\\n\" +\n\n\"AUSGABEFORMAT\\n\" +\n\"Erstelle einen vollständigen Bericht mit folgender Gliederung:\\n\" +\n\"1. Management Summary\\n\" +\n\"2. BEV-Marktentwicklung\\n\" +\n\"3. Ladeinfrastruktur\\n\" +\n\"4. Wettbewerbsanalyse\\n\" +\n\"5. Chancen und Risiken\\n\" +\n\"6. Handlungsempfehlungen\\n\" +\n\"7. Datenqualität und Einschränkungen\\n\\n\" +\n\n\"Die Management Summary soll die wichtigsten Erkenntnisse in 4 bis 6 prägnanten Stichpunkten zusammenfassen und mit einer kurzen Managementimplikation abschließen.\\n\" +\n\"Verwende übersichtliche Tabellen, wo sie den Vergleich erleichtern. Interpretiere die Ergebnisse anschließend in verständlichen Absätzen.\\n\" +\n\"Der Bericht soll wie ein realistischer Management- und Controllingbericht wirken und nicht wie eine allgemeine Beschreibung der Elektromobilität.\\n\\n\" +\n\n\"ABSCHLIESSENDE ANFORDERUNG\\n\" +\n\"Gib ausschließlich den fertigen Bericht in Markdown aus. Verwende keine Einleitung außerhalb des Berichts und keine zusätzlichen Kommentare nach dem Bericht.\\n\\n\" +\n\n\"DATEN UND PYTHON-ANALYSEERGEBNISSE:\\n\" +\nJSON.stringify($json, null, 2)\n}}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1376,
+        288
+      ],
+      "id": "cbe021f3-16a6-494c-851d-c560eb62ab83",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "html",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1824,
+        288
+      ],
+      "id": "d3dbc8cf-864c-447d-8efc-2621c4933cf2",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst item = $input.first();\nconst markdown = item.json.output[0].content[0].text;\n\n// HTML-Sonderzeichen schützen\nfunction escapeHtml(text) {\n  return text\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\");\n}\n\n// Markdown-Formatierungen umwandeln\nfunction inlineFormat(text) {\n  return escapeHtml(text)\n    .replace(/\\*\\*(.*?)\\*\\*/g, \"<strong>$1</strong>\")\n    .replace(/\\*(.*?)\\*/g, \"<em>$1</em>\")\n    .replace(/`(.*?)`/g, \"<code>$1</code>\");\n}\n\n// Markdown in HTML umwandeln\nfunction markdownToHtml(md) {\n  const lines = md.split(\"\\n\");\n  let html = \"\";\n  let inList = false;\n  let inTable = false;\n  let tableRows = [];\n\n  function closeList() {\n    if (inList) {\n      html += \"</ul>\";\n      inList = false;\n    }\n  }\n\n  function closeTable() {\n    if (inTable) {\n      html += \"<table><thead>\";\n\n      if (tableRows.length > 0) {\n        html += \"<tr>\";\n        html += tableRows[0].map(cell =>\n          `<th>${inlineFormat(cell)}</th>`\n        ).join(\"\");\n        html += \"</tr>\";\n      }\n\n      html += \"</thead><tbody>\";\n\n      for (let i = 1; i < tableRows.length; i++) {\n        html += \"<tr>\";\n        html += tableRows[i].map(cell =>\n          `<td>${inlineFormat(cell)}</td>`\n        ).join(\"\");\n        html += \"</tr>\";\n      }\n\n      html += \"</tbody></table>\";\n      inTable = false;\n      tableRows = [];\n    }\n  }\n\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i].trim();\n\n    if (!line) continue;\n\n    // Tabellen erkennen\n    if (line.startsWith(\"|\")) {\n      closeList();\n      inTable = true;\n\n      if (/^\\|[\\s:|-]+\\|$/.test(line)) continue;\n\n      const cells = line\n        .split(\"|\")\n        .slice(1, -1)\n        .map(cell => cell.trim());\n\n      tableRows.push(cells);\n      continue;\n    }\n\n    if (inTable) {\n      closeTable();\n    }\n\n    // Listen\n    if (line.startsWith(\"- \") || line.startsWith(\"* \")) {\n      if (!inList) {\n        html += \"<ul>\";\n        inList = true;\n      }\n\n      html += `<li>${inlineFormat(line.substring(2))}</li>`;\n      continue;\n    }\n\n    closeList();\n\n    // Überschriften\n    if (line.startsWith(\"### \")) {\n      html += `<h3>${inlineFormat(line.substring(4))}</h3>`;\n    } else if (line.startsWith(\"## \")) {\n      html += `<h2>${inlineFormat(line.substring(3))}</h2>`;\n    } else if (line.startsWith(\"# \")) {\n      html += `<h1>${inlineFormat(line.substring(2))}</h1>`;\n    } else {\n      html += `<p>${inlineFormat(line)}</p>`;\n    }\n  }\n\n  closeList();\n  closeTable();\n\n  return html;\n}\n\nconst body = markdownToHtml(markdown);\n\n// HTML-Dokument mit verbessertem Drucklayout\nconst html = `<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Managementbericht Elektromobilität</title>\n\n<style>\n@page {\n    size: A4;\n    margin: 18mm 17mm;\n}\n\n* {\n    box-sizing: border-box;\n}\n\nbody {\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: 10pt;\n    line-height: 1.45;\n    color: #222;\n    margin: 0;\n}\n\n/* Überschriften */\nh1 {\n    font-size: 22pt;\n    color: #17365D;\n    margin: 0 0 16px;\n    break-after: avoid;\n    page-break-after: avoid;\n}\n\nh2 {\n    font-size: 16pt;\n    color: #1F4E79;\n    margin: 24px 0 9px;\n    break-after: avoid;\n    page-break-after: avoid;\n}\n\nh3 {\n    font-size: 12pt;\n    color: #365F91;\n    margin: 17px 0 7px;\n    break-after: avoid;\n    page-break-after: avoid;\n}\n\n/* Absätze möglichst zusammenhalten */\np {\n    margin: 7px 0 10px;\n    orphans: 3;\n    widows: 3;\n    break-inside: avoid;\n    page-break-inside: avoid;\n}\n\n/* Listen */\nul {\n    margin: 8px 0 14px;\n    padding-left: 22px;\n}\n\nli {\n    margin-bottom: 5px;\n    orphans: 2;\n    widows: 2;\n    break-inside: avoid;\n    page-break-inside: avoid;\n}\n\n/* Tabellen */\ntable {\n    width: 100%;\n    border-collapse: collapse;\n    margin: 12px 0 18px;\n    font-size: 8.5pt;\n    break-inside: auto;\n    page-break-inside: auto;\n}\n\nthead {\n    display: table-header-group;\n}\n\ntr {\n    break-inside: avoid;\n    page-break-inside: avoid;\n}\n\nth, td {\n    border: 1px solid #cccccc;\n    padding: 6px;\n    text-align: left;\n    vertical-align: top;\n    overflow-wrap: anywhere;\n}\n\nth {\n    background-color: #D9EAF7;\n    color: #17365D;\n    font-weight: bold;\n}\n\n/* Hervorhebungen */\nstrong {\n    color: #17365D;\n}\n\ncode {\n    font-size: 8.5pt;\n}\n\n/* Druckoptimierung */\n@media print {\n\n    h1, h2, h3 {\n        break-after: avoid-page;\n        page-break-after: avoid;\n    }\n\n    p {\n        break-inside: avoid;\n        page-break-inside: avoid;\n    }\n\n    li {\n        break-inside: avoid;\n        page-break-inside: avoid;\n    }\n\n    table {\n        break-inside: auto;\n        page-break-inside: auto;\n        font-size: 8pt;\n    }\n\n    thead {\n        display: table-header-group;\n    }\n\n    tr {\n        break-inside: avoid;\n        page-break-inside: avoid;\n    }\n}\n</style>\n</head>\n\n<body>\n${body}\n</body>\n</html>`;\n\nreturn [{\n  json: {\n    filename: \"Managementbericht_E-Mobilitaet.html\"\n  },\n  binary: {\n    data: {\n      data: Buffer.from(html, \"utf8\").toString(\"base64\"),\n      mimeType: \"text/html\",\n      fileName: \"Managementbericht_E-Mobilitaet.html\"\n    }\n  }\n}];\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        288
+      ],
+      "id": "4940e202-f0fb-4757-b6cc-73862411df30",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extract from File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Extract from File2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Code in Python1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python1": {
+      "main": [
+        [
+          {
+            "node": "Code in Python2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python2": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0ef4694d-e2de-4cf6-b1c4-d0b68a72a456",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "13e9e1a30cd7a0176fa0f0c404f5ad270622126e123b98e0623e2bcb0b3e8cfa"
+  },
+  "nodeGroups": [],
+  "id": "HT89YfuOKA2aj1j9",
+  "tags": []
+}
