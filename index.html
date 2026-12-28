@@ -4,55 +4,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-Mobility Market Analysis Germany</title>
+<title>E-Mobility Market Analysis Germany | Elif Dinc</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  color: #202b35;
-  background: #f7f8fa;
+  color: #263746;
+  background: #f5f7f8;
   line-height: 1.7;
 }
+
 header {
   background: #172b3a;
   color: white;
-  padding: 65px 9%;
+  padding: 75px 9%;
 }
-header p { color: #b9c9d4; }
-main { max-width: 950px; margin: auto; padding: 35px 22px; }
+
+header .eyebrow {
+  color: #a9c5d3;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+header h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  max-width: 750px;
+  margin: 20px 0;
+}
+
+header p {
+  color: #c5d1d9;
+  max-width: 650px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
 section {
   background: white;
-  padding: 27px;
-  margin-bottom: 20px;
-  border-radius: 9px;
-  border: 1px solid #e5e9ed;
+  padding: 30px;
+  margin-bottom: 22px;
+  border: 1px solid #e5e9ec;
+  border-radius: 10px;
 }
-h1 { font-size: 34px; line-height: 1.25; }
-h2 { font-size: 21px; }
+
+h2 {
+  font-size: 21px;
+  margin-top: 0;
+  color: #19374a;
+}
+
+h3 { font-size: 16px; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.metric {
+  background: #edf3f5;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 26px;
+  color: #1b5369;
+}
+
+.metric span {
+  font-size: 13px;
+  color: #596b77;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
 .tag {
-  display: inline-block;
-  background: #eaf1f5;
-  padding: 5px 12px;
+  background: #eaf0f3;
+  color: #25485a;
+  padding: 7px 13px;
   border-radius: 5px;
-  margin: 4px;
   font-size: 13px;
 }
-a { color: #176b8a; }
+
+a {
+  color: #176b8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover { text-decoration: underline; }
+
 footer {
   text-align: center;
-  padding: 25px;
-  color: #78838d;
+  padding: 30px;
+  color: #71808a;
   font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header { padding: 45px 23px; }
+  section { padding: 22px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <p>PERSONAL PROJECT · 2026</p>
+  <div class="eyebrow">PERSONAL PROJECT · 2026</div>
   <h1>E-Mobility Market Analysis Germany</h1>
-  <p>Data-driven analysis of the German electric mobility market.</p>
+  <p>
+    A data-driven analysis of the German electric mobility market,
+    examining market development, charging infrastructure
+    and competitive dynamics.
+  </p>
+  <p>Market Analysis · Data Analytics · Management Reporting</p>
 </header>
 
 <main>
@@ -60,67 +140,136 @@ footer {
 <section>
   <h2>Project Overview</h2>
   <p>
-    This project examines the development of electromobility
+    This personal project examines the development of electromobility
     in Germany, focusing on battery electric vehicle registrations,
     charging infrastructure and selected automotive manufacturers.
   </p>
   <p>
-    The objective is to structure market data, identify relevant
-    developments and translate analytical findings into
-    management-oriented insights.
+    The objective was to structure and analyse market data,
+    identify relevant developments and translate analytical
+    findings into management-oriented insights.
   </p>
 </section>
 
 <section>
+  <h2>Key Market Insights</h2>
+  <div class="metrics">
+    <div class="metric">
+      <strong>545,142</strong>
+      <span>BEV registrations in 2025</span>
+    </div>
+    <div class="metric">
+      <strong>+43.2%</strong>
+      <span>Annual growth in BEV registrations</span>
+    </div>
+    <div class="metric">
+      <strong>19.08%</strong>
+      <span>BEV market share in 2025</span>
+    </div>
+    <div class="metric">
+      <strong>197,728</strong>
+      <span>Charging points in the 2026 dataset</span>
+    </div>
+  </div>
+</section>
+
+<section>
   <h2>Scope of Analysis</h2>
-  <ul>
-    <li>Development of BEV registrations and market shares</li>
-    <li>Expansion of public charging infrastructure</li>
-    <li>Competitive analysis of selected manufacturers</li>
-    <li>Identification of market trends and developments</li>
-  </ul>
+
+  <h3>01 · BEV Market Development</h3>
+  <p>
+    Analysis of annual new registrations, market shares
+    and year-on-year developments from 2021 to 2025.
+  </p>
+
+  <h3>02 · Charging Infrastructure</h3>
+  <p>
+    Examination of the expansion of public charging
+    infrastructure, including normal and fast charging points.
+  </p>
+
+  <h3>03 · Competitive Analysis</h3>
+  <p>
+    Comparison of selected automotive manufacturers based
+    on registration figures, market shares and annual growth.
+  </p>
 </section>
 
 <section>
   <h2>Tools & Technologies</h2>
-  <span class="tag">Microsoft Excel</span>
-  <span class="tag">Python</span>
-  <span class="tag">Pandas</span>
-  <span class="tag">Google Colab</span>
-  <span class="tag">n8n</span>
-  <span class="tag">AI-assisted reporting</span>
+
+  <h3>Data Analysis</h3>
+  <div class="tools">
+    <span class="tag">Microsoft Excel</span>
+    <span class="tag">Python</span>
+    <span class="tag">Pandas</span>
+    <span class="tag">Google Colab</span>
+  </div>
+
+  <h3>Automation & AI</h3>
+  <div class="tools">
+    <span class="tag">n8n</span>
+    <span class="tag">OpenAI API</span>
+    <span class="tag">Claude</span>
+    <span class="tag">AI-assisted Reporting</span>
+  </div>
+
+  <h3>Analytical Applications</h3>
+  <div class="tools">
+    <span class="tag">Market Analysis</span>
+    <span class="tag">KPI Analysis</span>
+    <span class="tag">Competitive Analysis</span>
+    <span class="tag">Management Reporting</span>
+    <span class="tag">Data Visualization</span>
+  </div>
 </section>
 
 <section>
-  <h2>Methodology</h2>
+  <h2>Methodology & Workflow</h2>
   <p>
-    Market data was structured and prepared using Excel.
+    Market data was collected and structured using Excel.
     Python and Pandas were used for data processing and analysis.
-    An n8n workflow supported the automated generation
-    of management reports using AI tools.
+    An automated n8n workflow integrated AI tools to support
+    the generation of management reports.
+  </p>
+  <p>
+    The analytical workflow combined data preparation,
+    quantitative analysis, interpretation of market developments
+    and automated reporting.
   </p>
 </section>
 
 <section>
   <h2>Project Documentation</h2>
   <p>
-    The project includes an Excel data foundation,
-    Python-based analysis and management reporting.
-    The underlying documentation and source files
-    are available in the project repository.
+    The project includes the underlying data foundation,
+    analytical work and management reporting.
+    The source files and documentation can be accessed
+    through the GitHub repository.
   </p>
   <p>
     <a href="https://github.com/dincelif/e-mobility-market-analysis-germany">
-      View project source files →
+      Explore project files and source code →
     </a>
   </p>
+</section>
+
+<section>
+  <h2>About the Project</h2>
+  <p>
+    Personal project developed independently in 2026
+    to explore practical applications of data analytics,
+    automation and AI-supported business reporting.
+  </p>
+  <p>Elif Dinc · Economics Student · University of Bonn</p>
 </section>
 
 </main>
 
 <footer>
-  Personal Project · E-Mobility Market Analysis Germany · 2026
+  E-Mobility Market Analysis Germany · Personal Project · 2026
 </footer>
 
 </body>
 </html>
+
