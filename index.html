@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,7 +31,11 @@ body {
   line-height: 1.65;
 }
 
-a { color: var(--accent); text-decoration: none; }
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 a:hover { text-decoration: underline; }
 
 .container {
@@ -154,7 +159,8 @@ h3 { margin-top: 0; }
   font-size: 14px;
 }
 
-.data-table th, .data-table td {
+.data-table th,
+.data-table td {
   padding: 14px;
   border-bottom: 1px solid var(--line);
   text-align: left;
@@ -271,8 +277,14 @@ footer {
   header { padding: 55px 0 45px; }
   section { padding: 48px 0; }
   .data-table { font-size: 12px; }
-  .data-table th, .data-table td { padding: 10px 7px; }
+  .data-table th,
+  .data-table td { padding: 10px 7px; }
   nav { position: static; }
+  .bar-row {
+    grid-template-columns: 42px 1fr 78px;
+    gap: 7px;
+    font-size: 11px;
+  }
 }
 </style>
 </head>
@@ -281,18 +293,27 @@ footer {
 
 <header>
   <div class="container">
-    <div class="eyebrow">Independent Market Research · 2026</div>
+    <div class="eyebrow">Independent Market Research · Personal Project · 2026</div>
+
     <h1>E-Mobility Market Analysis Germany</h1>
+
     <p class="subtitle">
       An analytical overview of Germany's electric vehicle market,
       charging infrastructure and competitive landscape.
       Combining economic analysis, data processing and AI-assisted reporting.
     </p>
+
     <div class="meta">
       Elif Dinc &nbsp;·&nbsp; Economics Student, University of Bonn
     </div>
+
     <a class="button" href="#analysis">Explore the Analysis</a>
-    <a class="button" href="https://github.com/dincelif/e-mobility-market-analysis-germany" target="_blank" rel="noopener">View GitHub Repository</a>
+
+    <a class="button"
+       href="https://github.com/dincelif/e-mobility-market-analysis-germany"
+       target="_blank" rel="noopener">
+       View GitHub Repository
+    </a>
   </div>
 </header>
 
@@ -310,10 +331,14 @@ footer {
 
 <main>
 
+<!-- PROJECT OVERVIEW -->
+
 <section id="overview">
   <div class="container">
     <div class="section-label">01 · Project Overview</div>
+
     <h2>Understanding the German E-Mobility Market</h2>
+
     <p class="intro">
       This personal project examines the development of electric mobility
       in Germany using historical market data. The analysis focuses on
@@ -324,63 +349,80 @@ footer {
     </p>
 
     <div class="grid">
+
       <div class="card">
         <div class="metric">2021–2025</div>
         <div class="metric-label">BEV registration analysis</div>
         <p>Annual registrations and market share development.</p>
       </div>
+
       <div class="card">
         <div class="metric">2022–2026</div>
         <div class="metric-label">Charging infrastructure dataset</div>
         <p>Analysis of public charging points and fast chargers.</p>
       </div>
+
       <div class="card">
         <div class="metric">2023–2025</div>
         <div class="metric-label">Competitive analysis</div>
         <p>Comparison of selected automotive manufacturers.</p>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- KEY FINDINGS -->
+
 <section class="dark-section" id="analysis">
   <div class="container">
     <div class="section-label">02 · Key Findings</div>
+
     <h2>Market at a Glance</h2>
+
     <p class="intro">
       Selected indicators from the underlying datasets illustrate
       the recent development of the German BEV market and charging infrastructure.
     </p>
 
     <div class="grid">
+
       <div class="card">
         <div class="metric">545,142</div>
         <div class="metric-label">BEV registrations in 2025</div>
         <p>Annual new registrations of battery electric vehicles.</p>
       </div>
+
       <div class="card">
         <div class="metric">+43.2%</div>
         <div class="metric-label">BEV registration growth in 2025</div>
         <p>Year-on-year change compared with 2024.</p>
       </div>
+
       <div class="card">
         <div class="metric">19.08%</div>
         <div class="metric-label">BEV market share in 2025</div>
         <p>Share of total new passenger car registrations.</p>
       </div>
+
       <div class="card">
         <div class="metric">197,728</div>
         <div class="metric-label">Charging points in the 2026 dataset</div>
         <p>Including 49,901 fast charging points.</p>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- BEV MARKET -->
+
 <section id="bev">
   <div class="container">
     <div class="section-label">03 · BEV Market Analysis</div>
+
     <h2>Development of Electric Vehicle Registrations</h2>
+
     <p class="intro">
       BEV registrations increased between 2021 and 2023,
       declined in 2024 and reached a new high in 2025.
@@ -392,29 +434,44 @@ footer {
 
       <div class="bar-row">
         <span>2021</span>
-        <div class="bar-track"><div class="bar" style="width:65.3%"></div></div>
+        <div class="bar-track">
+          <div class="bar" style="width:65.3%"></div>
+        </div>
         <span class="bar-value">355,961</span>
       </div>
+
       <div class="bar-row">
         <span>2022</span>
-        <div class="bar-track"><div class="bar" style="width:86.3%"></div></div>
+        <div class="bar-track">
+          <div class="bar" style="width:86.3%"></div>
+        </div>
         <span class="bar-value">470,559</span>
       </div>
+
       <div class="bar-row">
         <span>2023</span>
-        <div class="bar-track"><div class="bar" style="width:96.2%"></div></div>
+        <div class="bar-track">
+          <div class="bar" style="width:96.2%"></div>
+        </div>
         <span class="bar-value">524,219</span>
       </div>
+
       <div class="bar-row">
         <span>2024</span>
-        <div class="bar-track"><div class="bar" style="width:69.8%"></div></div>
+        <div class="bar-track">
+          <div class="bar" style="width:69.8%"></div>
+        </div>
         <span class="bar-value">380,609</span>
       </div>
+
       <div class="bar-row">
         <span>2025</span>
-        <div class="bar-track"><div class="bar" style="width:100%"></div></div>
+        <div class="bar-track">
+          <div class="bar" style="width:100%"></div>
+        </div>
         <span class="bar-value">545,142</span>
       </div>
+
       <div class="note">
         Bars are scaled relative to the highest annual registration figure
         in the period (2025). Values represent annual registrations.
@@ -422,10 +479,15 @@ footer {
     </div>
 
     <h3 style="margin-top:35px">Market Share Development</h3>
+
     <div class="card">
       <table class="data-table">
         <thead>
-          <tr><th>Year</th><th>BEV Market Share</th><th>Year-on-Year Change</th></tr>
+          <tr>
+            <th>Year</th>
+            <th>BEV Market Share</th>
+            <th>Year-on-Year Change</th>
+          </tr>
         </thead>
         <tbody>
           <tr><td>2022</td><td>17.75%</td><td>—</td></tr>
@@ -443,10 +505,14 @@ footer {
   </div>
 </section>
 
+<!-- CHARGING INFRASTRUCTURE -->
+
 <section class="dark-section" id="charging">
   <div class="container">
     <div class="section-label">04 · Infrastructure Analysis</div>
+
     <h2>Charging Infrastructure in Germany</h2>
+
     <p class="intro">
       The project also examines the development of public charging
       infrastructure. The dataset includes total charging points
@@ -454,21 +520,25 @@ footer {
     </p>
 
     <div class="grid">
+
       <div class="card">
         <div class="metric">197,728</div>
         <div class="metric-label">Total charging points</div>
         <p>Recorded in the 2026 dataset.</p>
       </div>
+
       <div class="card">
         <div class="metric">49,901</div>
         <div class="metric-label">Fast charging points</div>
         <p>Fast charging subset of the recorded infrastructure.</p>
       </div>
+
       <div class="card">
         <div class="metric">25.2%</div>
         <div class="metric-label">Fast charger share</div>
         <p>Calculated as fast charging points divided by total charging points.</p>
       </div>
+
     </div>
 
     <div class="note">
@@ -478,10 +548,14 @@ footer {
   </div>
 </section>
 
+<!-- COMPETITIVE ANALYSIS -->
+
 <section id="competition">
   <div class="container">
     <div class="section-label">05 · Competitive Landscape</div>
+
     <h2>Selected Automotive Manufacturers</h2>
+
     <p class="intro">
       The competitive analysis compares selected manufacturers
       based on BEV registrations, year-on-year growth and market share.
@@ -525,6 +599,7 @@ footer {
           </tr>
         </tbody>
       </table>
+
       <div class="note">
         Dashes indicate values not displayed in this project summary.
         Growth rates and market shares are taken from the underlying
@@ -533,30 +608,48 @@ footer {
     </div>
 
     <div class="grid">
+
       <div class="card">
         <h3>Volkswagen</h3>
-        <p>Strong increase in registrations and the largest market share among the manufacturers shown.</p>
+        <p>
+          Strong increase in registrations and the largest market share
+          among the manufacturers shown.
+        </p>
       </div>
+
       <div class="card">
         <h3>BMW</h3>
-        <p>Positive year-on-year growth and a market share of 9.52%.</p>
+        <p>
+          Positive year-on-year growth and a market share of 9.52%.
+        </p>
       </div>
+
       <div class="card">
         <h3>Tesla</h3>
-        <p>Negative year-on-year development in the observed period.</p>
+        <p>
+          Negative year-on-year development in the observed period.
+        </p>
       </div>
+
       <div class="card">
         <h3>BYD</h3>
-        <p>Strong percentage growth from a smaller registration base.</p>
+        <p>
+          Strong percentage growth from a smaller registration base.
+        </p>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- METHODOLOGY -->
+
 <section class="dark-section" id="methodology">
   <div class="container">
     <div class="section-label">06 · Analytical Approach</div>
+
     <h2>Methodology & Workflow</h2>
+
     <p class="intro">
       The project combines spreadsheet-based analysis, Python data processing
       and an automated reporting workflow. AI tools support the preparation
@@ -565,31 +658,48 @@ footer {
     </p>
 
     <div class="steps">
+
       <div class="step">
         <div class="step-number">STEP 01</div>
         <h3>Data Collection</h3>
-        <p>Structured datasets covering BEV registrations, charging points and manufacturers.</p>
+        <p>
+          Structured datasets covering BEV registrations,
+          charging points and manufacturers.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-number">STEP 02</div>
         <h3>Data Preparation</h3>
-        <p>Organising, checking and preparing data for further analysis.</p>
+        <p>
+          Organising, checking and preparing data for further analysis.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-number">STEP 03</div>
         <h3>Data Analysis</h3>
-        <p>Calculating growth rates, market shares and comparative indicators.</p>
+        <p>
+          Calculating growth rates, market shares and comparative indicators.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-number">STEP 04</div>
         <h3>Automation</h3>
-        <p>Using n8n to connect data processing and AI-assisted reporting steps.</p>
+        <p>
+          Using n8n to connect data processing and AI-assisted reporting steps.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-number">STEP 05</div>
         <h3>Reporting</h3>
-        <p>Transforming analytical results into a structured management report.</p>
+        <p>
+          Transforming analytical results into a structured management report.
+        </p>
       </div>
+
     </div>
 
     <div class="note">
@@ -599,16 +709,21 @@ footer {
   </div>
 </section>
 
+<!-- TOOLS -->
+
 <section id="tools">
   <div class="container">
     <div class="section-label">07 · Technology Stack</div>
+
     <h2>Tools & Technologies</h2>
+
     <p class="intro">
       A combination of data analysis, workflow automation and AI-supported
       tools was used to develop the project.
     </p>
 
     <div class="grid">
+
       <div class="card">
         <h3>Data Analysis</h3>
         <div class="tag-list">
@@ -618,6 +733,7 @@ footer {
           <span class="tag">Google Colab</span>
         </div>
       </div>
+
       <div class="card">
         <h3>Workflow Automation</h3>
         <div class="tag-list">
@@ -626,6 +742,7 @@ footer {
           <span class="tag">Data Processing</span>
         </div>
       </div>
+
       <div class="card">
         <h3>Artificial Intelligence</h3>
         <div class="tag-list">
@@ -635,6 +752,7 @@ footer {
           <span class="tag">Prompt Engineering</span>
         </div>
       </div>
+
       <div class="card">
         <h3>Business Analysis</h3>
         <div class="tag-list">
@@ -645,40 +763,99 @@ footer {
           <span class="tag">Data Visualization</span>
         </div>
       </div>
+
     </div>
   </div>
 </section>
+
+<!-- PROJECT DOCUMENTATION -->
 
 <section class="dark-section" id="documentation">
   <div class="container">
+
     <div class="section-label">08 · Project Documentation</div>
+
     <h2>Explore the Project</h2>
+
     <p class="intro">
-      Further project materials and the underlying repository
-      provide additional insight into the analysis and workflow.
+      Further documentation provides additional insight into the
+      project objectives, analytical approach and market findings.
+      The documents are available in German and English.
     </p>
 
-    <div class="card">
-      <h3>GitHub Repository</h3>
-      <p>
-        Project files, source code and supporting materials.
-      </p>
-      <a class="button" href="https://github.com/dincelif/e-mobility-market-analysis-germany" target="_blank" rel="noopener">
-        Open GitHub Repository
-      </a>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Project Description</h3>
+
+        <p>
+          German version · Project objectives, scope,
+          data sources and methodology.
+        </p>
+
+        <a class="button"
+           href="documents/Projektbeschreibung_EMobilit%C3%A4t_DE.pdf"
+           target="_blank" rel="noopener">
+          View PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Project Overview</h3>
+
+        <p>
+          English version · Project overview,
+          analytical framework and methodology.
+        </p>
+
+        <a class="button"
+           href="documents/Project_Overview_E-Mobility_EN.pdf"
+           target="_blank" rel="noopener">
+          View PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Management Report</h3>
+
+        <p>
+          German version · Market developments,
+          competitive analysis and key findings.
+        </p>
+
+        <a class="button"
+           href="documents/Managementbericht%20Elektromobilit%C3%A4t.pdf"
+           target="_blank" rel="noopener">
+          View PDF
+        </a>
+      </div>
+
     </div>
 
     <div class="note">
-      The project documentation and management report are available
-      through the repository, subject to the files included there.
+      All documents are provided as PDF files and can be opened
+      directly from this project website.
     </div>
+
+    <div style="margin-top:25px">
+      <a class="button"
+         href="https://github.com/dincelif/e-mobility-market-analysis-germany"
+         target="_blank" rel="noopener">
+        View GitHub Repository
+      </a>
+    </div>
+
   </div>
 </section>
+
+<!-- ABOUT -->
 
 <section>
   <div class="container">
     <div class="section-label">About the Project</div>
+
     <h2>Elif Dinc</h2>
+
     <p class="intro">
       Economics student at the University of Bonn with practical experience
       in controlling and project administration.
@@ -699,5 +876,4 @@ footer {
 
 </body>
 </html>
-
 
