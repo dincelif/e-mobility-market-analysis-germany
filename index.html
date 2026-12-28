@@ -1,877 +1,609 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Independent market analysis of electric mobility in Germany, covering BEV registrations, charging infrastructure and automotive competition.">
-<title>E-Mobility Market Analysis Germany | Elif Dinc</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Independent market analysis of electromobility in Germany, covering BEV registrations, charging infrastructure and automotive competition.">
+  <title>E-Mobility Market Analysis Germany | Elif Dinc</title>
 
-<style>
-:root {
-  --bg: #0b1120;
-  --surface: #121d30;
-  --surface2: #18263c;
-  --text: #edf2f8;
-  --muted: #9eacc0;
-  --accent: #65d6c4;
-  --line: #293950;
-}
+  <style>
+    :root {
+      --navy: #101d2e;
+      --navy-light: #1b2c42;
+      --teal: #20b6a5;
+      --teal-light: #e7f7f4;
+      --text: #263445;
+      --muted: #64748b;
+      --background: #f3f6f9;
+      --white: #ffffff;
+      --border: #e5eaf0;
+    }
 
-* { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.65;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
 
-a:hover { text-decoration: underline; }
+    a:hover {
+      text-decoration: underline;
+    }
 
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-}
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      padding: 75px 24px 65px;
+    }
 
-header {
-  padding: 75px 0 65px;
-  background: linear-gradient(135deg, #14253c, #0b1120 75%);
-  border-bottom: 1px solid var(--line);
-}
+    .header-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
 
-.eyebrow {
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: bold;
-}
+    .eyebrow {
+      color: #63d5c6;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
 
-h1 {
-  font-size: clamp(34px, 6vw, 58px);
-  line-height: 1.12;
-  max-width: 800px;
-  margin: 18px 0;
-}
+    header h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
 
-.subtitle {
-  max-width: 720px;
-  color: var(--muted);
-  font-size: 18px;
-}
+    header p {
+      color: #cbd5e1;
+      font-size: 17px;
+      max-width: 720px;
+    }
 
-.meta {
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 14px;
-}
+    .header-meta {
+      margin-top: 28px;
+      color: #aebdce;
+      font-size: 13px;
+    }
 
-nav {
-  border-bottom: 1px solid var(--line);
-  padding: 15px 0;
-  position: sticky;
-  top: 0;
-  background: rgba(11,17,32,.96);
-  z-index: 10;
-}
+    nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-.nav-inner {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-  font-size: 13px;
-}
+    .nav-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
 
-section { padding: 65px 0; }
+    nav a {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-.section-label {
-  color: var(--accent);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: bold;
-}
+    main {
+      max-width: 1000px;
+      margin: 38px auto;
+      padding: 0 20px;
+    }
 
-h2 {
-  font-size: 30px;
-  margin: 8px 0 15px;
-}
+    section {
+      background: var(--white);
+      padding: 34px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(16, 29, 46, 0.035);
+    }
 
-h3 { margin-top: 0; }
+    section h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
 
-.intro {
-  color: var(--muted);
-  max-width: 790px;
-}
+    section h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 22px 0 8px;
+    }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin-top: 30px;
-}
+    section p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 24px;
-}
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
 
-.metric {
-  font-size: 34px;
-  font-weight: bold;
-  color: var(--accent);
-  line-height: 1.2;
-  margin: 12px 0;
-}
+    .metric {
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 16px;
+    }
 
-.metric-label {
-  color: var(--muted);
-  font-size: 13px;
-}
+    .metric-value {
+      display: block;
+      color: var(--teal);
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
 
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-}
+    .metric-label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
 
-.dark-section {
-  background: #0e1829;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
+    .insight-list {
+      list-style: none;
+      margin-top: 15px;
+    }
 
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 25px;
-  font-size: 14px;
-}
+    .insight-list li {
+      padding: 12px 0 12px 20px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      color: var(--muted);
+    }
 
-.data-table th,
-.data-table td {
-  padding: 14px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
+    .insight-list li:last-child {
+      border-bottom: none;
+    }
 
-.data-table th {
-  color: var(--accent);
-  font-weight: bold;
-}
+    .insight-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--teal);
+      font-size: 20px;
+      top: 8px;
+    }
 
-.data-table td { color: var(--muted); }
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
 
-.bar-row {
-  display: grid;
-  grid-template-columns: 55px 1fr 90px;
-  align-items: center;
-  gap: 12px;
-  margin: 17px 0;
-  font-size: 13px;
-}
+    .tag {
+      background: var(--teal-light);
+      color: #167f74;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-.bar-track {
-  height: 10px;
-  background: var(--surface2);
-  border-radius: 20px;
-  overflow: hidden;
-}
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
 
-.bar {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 20px;
-}
+    .workflow-item {
+      padding: 18px;
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
 
-.bar-value {
-  text-align: right;
-  color: var(--muted);
-}
+    .workflow-item h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
 
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 15px;
-}
+    .workflow-item p {
+      font-size: 14px;
+      margin: 0;
+    }
 
-.tag {
-  background: var(--surface2);
-  color: #d7e3ef;
-  padding: 7px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  border: 1px solid var(--line);
-}
+    .document-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
 
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 15px;
-  margin-top: 28px;
-}
+    .document {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 19px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fbfcfd;
+    }
 
-.step {
-  background: var(--surface);
-  padding: 20px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-}
+    .document strong {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
 
-.step-number {
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: bold;
-}
+    .document span {
+      color: var(--muted);
+      font-size: 12px;
+    }
 
-.step p {
-  color: var(--muted);
-  font-size: 13px;
-}
+    .document a {
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: bold;
+    }
 
-.note {
-  border-left: 3px solid var(--accent);
-  padding: 14px 18px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 22px;
-}
+    .repository-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 11px 17px;
+      background: var(--navy);
+      color: white;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
 
-.button {
-  display: inline-block;
-  background: var(--accent);
-  color: #08151c;
-  padding: 12px 19px;
-  border-radius: 7px;
-  font-weight: bold;
-  font-size: 13px;
-  margin: 10px 8px 0 0;
-}
+    .repository-link:hover {
+      background: var(--navy-light);
+      text-decoration: none;
+    }
 
-.button:hover {
-  text-decoration: none;
-  opacity: .88;
-}
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
 
-footer {
-  padding: 35px 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-}
+    @media (max-width: 700px) {
+      header {
+        padding: 55px 22px;
+      }
 
-@media(max-width:600px) {
-  header { padding: 55px 0 45px; }
-  section { padding: 48px 0; }
-  .data-table { font-size: 12px; }
-  .data-table th,
-  .data-table td { padding: 10px 7px; }
-  nav { position: static; }
-  .bar-row {
-    grid-template-columns: 42px 1fr 78px;
-    gap: 7px;
-    font-size: 11px;
-  }
-}
-</style>
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 24px 20px;
+      }
+
+      .nav-content {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .document {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container">
-    <div class="eyebrow">Independent Market Research · Personal Project · 2026</div>
+  <header>
+    <div class="header-content">
+      <div class="eyebrow">Independent Market Analysis Project</div>
 
-    <h1>E-Mobility Market Analysis Germany</h1>
+      <h1>E-Mobility Market Analysis Germany</h1>
 
-    <p class="subtitle">
-      An analytical overview of Germany's electric vehicle market,
-      charging infrastructure and competitive landscape.
-      Combining economic analysis, data processing and AI-assisted reporting.
-    </p>
+      <p>
+        An analytical examination of the German electric vehicle market,
+        charging infrastructure and competitive developments in the
+        automotive industry.
+      </p>
 
-    <div class="meta">
-      Elif Dinc &nbsp;·&nbsp; Economics Student, University of Bonn
+      <div class="header-meta">
+        Market observation: 2021–2026 &nbsp;|&nbsp; Developed by Elif Dinc
+      </div>
     </div>
+  </header>
 
-    <a class="button" href="#analysis">Explore the Analysis</a>
-
-    <a class="button"
-       href="https://github.com/dincelif/e-mobility-market-analysis-germany"
-       target="_blank" rel="noopener">
-       View GitHub Repository
-    </a>
-  </div>
-</header>
-
-<nav>
-  <div class="container nav-inner">
-    <a href="#overview">Overview</a>
-    <a href="#bev">BEV Market</a>
-    <a href="#charging">Charging</a>
-    <a href="#competition">Competition</a>
-    <a href="#methodology">Methodology</a>
-    <a href="#tools">Tools</a>
-    <a href="#documentation">Documentation</a>
-  </div>
-</nav>
-
-<main>
-
-<!-- PROJECT OVERVIEW -->
-
-<section id="overview">
-  <div class="container">
-    <div class="section-label">01 · Project Overview</div>
-
-    <h2>Understanding the German E-Mobility Market</h2>
-
-    <p class="intro">
-      This personal project examines the development of electric mobility
-      in Germany using historical market data. The analysis focuses on
-      battery electric vehicle (BEV) registrations, charging infrastructure
-      and selected automotive manufacturers.
-      The objective is to transform raw data into structured insights
-      that support market understanding and business-oriented decision-making.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="metric">2021–2025</div>
-        <div class="metric-label">BEV registration analysis</div>
-        <p>Annual registrations and market share development.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">2022–2026</div>
-        <div class="metric-label">Charging infrastructure dataset</div>
-        <p>Analysis of public charging points and fast chargers.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">2023–2025</div>
-        <div class="metric-label">Competitive analysis</div>
-        <p>Comparison of selected automotive manufacturers.</p>
-      </div>
-
+  <nav>
+    <div class="nav-content">
+      <a href="#overview">Overview</a>
+      <a href="#insights">Key Insights</a>
+      <a href="#scope">Analysis</a>
+      <a href="#tools">Tools</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#documentation">Documentation</a>
+      <a href="#about">About</a>
     </div>
-  </div>
-</section>
+  </nav>
 
-<!-- KEY FINDINGS -->
+  <main>
 
-<section class="dark-section" id="analysis">
-  <div class="container">
-    <div class="section-label">02 · Key Findings</div>
+    <section id="overview">
+      <h2>Project Overview</h2>
 
-    <h2>Market at a Glance</h2>
+      <p>
+        This project examines the development of electromobility in Germany
+        through a data-driven analysis of battery electric vehicle (BEV)
+        registrations, public charging infrastructure and competitive
+        positioning among automotive manufacturers.
+      </p>
 
-    <p class="intro">
-      Selected indicators from the underlying datasets illustrate
-      the recent development of the German BEV market and charging infrastructure.
-    </p>
+      <p>
+        The objective is to identify relevant market developments, evaluate
+        key performance indicators and translate quantitative findings into
+        structured business insights.
+      </p>
 
-    <div class="grid">
-
-      <div class="card">
-        <div class="metric">545,142</div>
-        <div class="metric-label">BEV registrations in 2025</div>
-        <p>Annual new registrations of battery electric vehicles.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">+43.2%</div>
-        <div class="metric-label">BEV registration growth in 2025</div>
-        <p>Year-on-year change compared with 2024.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">19.08%</div>
-        <div class="metric-label">BEV market share in 2025</div>
-        <p>Share of total new passenger car registrations.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">197,728</div>
-        <div class="metric-label">Charging points in the 2026 dataset</div>
-        <p>Including 49,901 fast charging points.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- BEV MARKET -->
-
-<section id="bev">
-  <div class="container">
-    <div class="section-label">03 · BEV Market Analysis</div>
-
-    <h2>Development of Electric Vehicle Registrations</h2>
-
-    <p class="intro">
-      BEV registrations increased between 2021 and 2023,
-      declined in 2024 and reached a new high in 2025.
-      The figures highlight the changing pace of market development.
-    </p>
-
-    <div class="card">
-      <h3>Annual BEV registrations in Germany</h3>
-
-      <div class="bar-row">
-        <span>2021</span>
-        <div class="bar-track">
-          <div class="bar" style="width:65.3%"></div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-value">545,142</span>
+          <span class="metric-label">BEV registrations in Germany in 2025</span>
         </div>
-        <span class="bar-value">355,961</span>
-      </div>
 
-      <div class="bar-row">
-        <span>2022</span>
-        <div class="bar-track">
-          <div class="bar" style="width:86.3%"></div>
+        <div class="metric">
+          <span class="metric-value">+43.2%</span>
+          <span class="metric-label">Year-on-year growth in BEV registrations</span>
         </div>
-        <span class="bar-value">470,559</span>
-      </div>
 
-      <div class="bar-row">
-        <span>2023</span>
-        <div class="bar-track">
-          <div class="bar" style="width:96.2%"></div>
+        <div class="metric">
+          <span class="metric-value">19.08%</span>
+          <span class="metric-label">BEV share of total new car registrations in 2025</span>
         </div>
-        <span class="bar-value">524,219</span>
-      </div>
 
-      <div class="bar-row">
-        <span>2024</span>
-        <div class="bar-track">
-          <div class="bar" style="width:69.8%"></div>
-        </div>
-        <span class="bar-value">380,609</span>
-      </div>
-
-      <div class="bar-row">
-        <span>2025</span>
-        <div class="bar-track">
-          <div class="bar" style="width:100%"></div>
-        </div>
-        <span class="bar-value">545,142</span>
-      </div>
-
-      <div class="note">
-        Bars are scaled relative to the highest annual registration figure
-        in the period (2025). Values represent annual registrations.
-      </div>
-    </div>
-
-    <h3 style="margin-top:35px">Market Share Development</h3>
-
-    <div class="card">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Year</th>
-            <th>BEV Market Share</th>
-            <th>Year-on-Year Change</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>2022</td><td>17.75%</td><td>—</td></tr>
-          <tr><td>2023</td><td>18.43%</td><td>+0.68 percentage points</td></tr>
-          <tr><td>2024</td><td>13.51%</td><td>−4.92 percentage points</td></tr>
-          <tr><td>2025</td><td>19.08%</td><td>+5.57 percentage points</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      The analysis describes historical developments. It does not attempt
-      to establish causal relationships or provide a forecast.
-    </div>
-  </div>
-</section>
-
-<!-- CHARGING INFRASTRUCTURE -->
-
-<section class="dark-section" id="charging">
-  <div class="container">
-    <div class="section-label">04 · Infrastructure Analysis</div>
-
-    <h2>Charging Infrastructure in Germany</h2>
-
-    <p class="intro">
-      The project also examines the development of public charging
-      infrastructure. The dataset includes total charging points
-      and a separate category for fast charging points.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="metric">197,728</div>
-        <div class="metric-label">Total charging points</div>
-        <p>Recorded in the 2026 dataset.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">49,901</div>
-        <div class="metric-label">Fast charging points</div>
-        <p>Fast charging subset of the recorded infrastructure.</p>
-      </div>
-
-      <div class="card">
-        <div class="metric">25.2%</div>
-        <div class="metric-label">Fast charger share</div>
-        <p>Calculated as fast charging points divided by total charging points.</p>
-      </div>
-
-    </div>
-
-    <div class="note">
-      Infrastructure figures refer to the 2026 dataset and should not
-      be interpreted as a year-end forecast or as a real-time count.
-    </div>
-  </div>
-</section>
-
-<!-- COMPETITIVE ANALYSIS -->
-
-<section id="competition">
-  <div class="container">
-    <div class="section-label">05 · Competitive Landscape</div>
-
-    <h2>Selected Automotive Manufacturers</h2>
-
-    <p class="intro">
-      The competitive analysis compares selected manufacturers
-      based on BEV registrations, year-on-year growth and market share.
-      The figures provide a snapshot of their relative market positions in 2025.
-    </p>
-
-    <div class="card">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Manufacturer</th>
-            <th>2025 Registrations</th>
-            <th>Growth</th>
-            <th>Market Share</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Volkswagen</td>
-            <td>102,339</td>
-            <td>+64.8%</td>
-            <td>18.77%</td>
-          </tr>
-          <tr>
-            <td>BMW</td>
-            <td>—</td>
-            <td>+23.3%</td>
-            <td>9.52%</td>
-          </tr>
-          <tr>
-            <td>Tesla</td>
-            <td>—</td>
-            <td>−48.4%</td>
-            <td>3.56%</td>
-          </tr>
-          <tr>
-            <td>BYD</td>
-            <td>11,167</td>
-            <td>+301.5%</td>
-            <td>2.05%</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="note">
-        Dashes indicate values not displayed in this project summary.
-        Growth rates and market shares are taken from the underlying
-        competitive analysis dataset.
-      </div>
-    </div>
-
-    <div class="grid">
-
-      <div class="card">
-        <h3>Volkswagen</h3>
-        <p>
-          Strong increase in registrations and the largest market share
-          among the manufacturers shown.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>BMW</h3>
-        <p>
-          Positive year-on-year growth and a market share of 9.52%.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Tesla</h3>
-        <p>
-          Negative year-on-year development in the observed period.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>BYD</h3>
-        <p>
-          Strong percentage growth from a smaller registration base.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- METHODOLOGY -->
-
-<section class="dark-section" id="methodology">
-  <div class="container">
-    <div class="section-label">06 · Analytical Approach</div>
-
-    <h2>Methodology & Workflow</h2>
-
-    <p class="intro">
-      The project combines spreadsheet-based analysis, Python data processing
-      and an automated reporting workflow. AI tools support the preparation
-      of structured written analysis, while numerical results are based
-      on the underlying datasets.
-    </p>
-
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-number">STEP 01</div>
-        <h3>Data Collection</h3>
-        <p>
-          Structured datasets covering BEV registrations,
-          charging points and manufacturers.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">STEP 02</div>
-        <h3>Data Preparation</h3>
-        <p>
-          Organising, checking and preparing data for further analysis.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">STEP 03</div>
-        <h3>Data Analysis</h3>
-        <p>
-          Calculating growth rates, market shares and comparative indicators.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">STEP 04</div>
-        <h3>Automation</h3>
-        <p>
-          Using n8n to connect data processing and AI-assisted reporting steps.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">STEP 05</div>
-        <h3>Reporting</h3>
-        <p>
-          Transforming analytical results into a structured management report.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="note">
-      AI-generated text is used as an analytical and reporting aid.
-      Results and interpretations require human review and validation.
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-
-<section id="tools">
-  <div class="container">
-    <div class="section-label">07 · Technology Stack</div>
-
-    <h2>Tools & Technologies</h2>
-
-    <p class="intro">
-      A combination of data analysis, workflow automation and AI-supported
-      tools was used to develop the project.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <h3>Data Analysis</h3>
-        <div class="tag-list">
-          <span class="tag">Microsoft Excel</span>
-          <span class="tag">Python</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">Google Colab</span>
+        <div class="metric">
+          <span class="metric-value">197,728</span>
+          <span class="metric-label">Public charging points recorded in 2026</span>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h3>Workflow Automation</h3>
-        <div class="tag-list">
-          <span class="tag">n8n</span>
-          <span class="tag">Automated Workflows</span>
-          <span class="tag">Data Processing</span>
+    <section id="insights">
+      <h2>Key Market Insights</h2>
+
+      <p>
+        The analysis highlights several developments in the German
+        electromobility market.
+      </p>
+
+      <ul class="insight-list">
+        <li>
+          <strong>Recovery of the BEV market:</strong>
+          New registrations increased by 43.2% in 2025 following the decline
+          observed in 2024.
+        </li>
+
+        <li>
+          <strong>Increasing market share:</strong>
+          BEVs accounted for 19.08% of all new passenger car registrations
+          in 2025, compared with 13.51% in 2024.
+        </li>
+
+        <li>
+          <strong>Expansion of charging infrastructure:</strong>
+          The dataset records 197,728 public charging points in 2026,
+          including 49,901 fast-charging points.
+        </li>
+
+        <li>
+          <strong>Changing competitive landscape:</strong>
+          Manufacturer-level registration data shows different growth
+          trajectories among established automotive groups and newer
+          market participants.
+        </li>
+      </ul>
+    </section>
+
+    <section id="scope">
+      <h2>Scope of Analysis</h2>
+
+      <h3>1. BEV Market Development</h3>
+      <p>
+        Analysis of annual battery electric vehicle registrations in Germany
+        from 2021 to 2025, including year-on-year growth rates and BEV market
+        shares.
+      </p>
+
+      <h3>2. Charging Infrastructure</h3>
+      <p>
+        Examination of the development and structure of public charging
+        infrastructure, with a focus on total charging points and the share
+        of fast-charging infrastructure.
+      </p>
+
+      <h3>3. Competitive Landscape</h3>
+      <p>
+        Comparison of selected automotive manufacturers based on new BEV
+        registrations, growth rates and market shares. The analysis includes
+        Volkswagen, BMW, Tesla and BYD.
+      </p>
+    </section>
+
+    <section id="tools">
+      <h2>Tools & Technologies</h2>
+
+      <p>
+        The project combines conventional data analysis tools with
+        AI-supported workflow automation and reporting.
+      </p>
+
+      <div class="tag-container">
+        <span class="tag">Microsoft Excel</span>
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Google Colab</span>
+        <span class="tag">n8n</span>
+        <span class="tag">OpenAI API</span>
+        <span class="tag">Claude</span>
+        <span class="tag">AI-assisted Reporting</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Market Analysis</span>
+        <span class="tag">KPI Analysis</span>
+        <span class="tag">Competitive Analysis</span>
+        <span class="tag">Data Visualization</span>
+        <span class="tag">Management Reporting</span>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Methodology & Workflow</h2>
+
+      <p>
+        The project follows a structured workflow from data preparation
+        to analytical evaluation and report generation.
+      </p>
+
+      <div class="workflow">
+        <div class="workflow-item">
+          <h3>01 — Data Collection</h3>
+          <p>
+            Collection and consolidation of market data on BEV registrations,
+            charging infrastructure and automotive manufacturers.
+          </p>
+        </div>
+
+        <div class="workflow-item">
+          <h3>02 — Data Preparation</h3>
+          <p>
+            Structuring, cleaning and organizing datasets using Excel
+            and Python with Pandas.
+          </p>
+        </div>
+
+        <div class="workflow-item">
+          <h3>03 — Data Analysis</h3>
+          <p>
+            Calculation and evaluation of growth rates, market shares,
+            key performance indicators and competitive developments.
+          </p>
+        </div>
+
+        <div class="workflow-item">
+          <h3>04 — Automated Reporting</h3>
+          <p>
+            Development of an AI-supported workflow using n8n and language
+            models to transform analytical results into a structured
+            management report.
+          </p>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h3>Artificial Intelligence</h3>
-        <div class="tag-list">
-          <span class="tag">OpenAI API</span>
-          <span class="tag">Claude</span>
-          <span class="tag">AI-assisted Reporting</span>
-          <span class="tag">Prompt Engineering</span>
+    <section id="documentation">
+      <h2>Project Documentation</h2>
+
+      <p>
+        The following documents provide an overview of the project,
+        its analytical approach and the resulting findings.
+      </p>
+
+      <div class="document-list">
+
+        <div class="document">
+          <div>
+            <strong>Project Description</strong>
+            <span>German version</span>
+          </div>
+          <a href="documents/Project_Description_DE.pdf" target="_blank" rel="noopener">
+            View PDF →
+          </a>
         </div>
-      </div>
 
-      <div class="card">
-        <h3>Business Analysis</h3>
-        <div class="tag-list">
-          <span class="tag">Market Analysis</span>
-          <span class="tag">KPI Analysis</span>
-          <span class="tag">Competitive Analysis</span>
-          <span class="tag">Management Reporting</span>
-          <span class="tag">Data Visualization</span>
+        <div class="document">
+          <div>
+            <strong>Project Description</strong>
+            <span>English version</span>
+          </div>
+          <a href="documents/Project_Overview_EN.pdf" target="_blank" rel="noopener">
+            View PDF →
+          </a>
         </div>
+
+        <div class="document">
+          <div>
+            <strong>Management Report</strong>
+            <span>Data-based evaluation of the German e-mobility market - German</span>
+          </div>
+          <a href="documents/Management_Report_DE.pdf" target="_blank" rel="noopener">
+            View PDF →
+          </a>
+        </div>
+
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- PROJECT DOCUMENTATION -->
-
-<section class="dark-section" id="documentation">
-  <div class="container">
-
-    <div class="section-label">08 · Project Documentation</div>
-
-    <h2>Explore the Project</h2>
-
-    <p class="intro">
-      Further documentation provides additional insight into the
-      project objectives, analytical approach and market findings.
-      The documents are available in German and English.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <h3>Project Description</h3>
-
-        <p>
-          German version
-        </p>
-
-        <a class="button"
-           href="documents/Projektbeschreibung_EMobilit%C3%A4t_DE.pdf"
-           target="_blank" rel="noopener">
-          View PDF
-        </a>
-      </div>
-
-      <div class="card">
-        <h3>Project Description</h3>
-
-        <p>
-          English version
-        </p>
-
-        <a class="button"
-           href="documents/Project_Overview_E-Mobility_EN.pdf"
-           target="_blank" rel="noopener">
-          View PDF
-        </a>
-      </div>
-
-      <div class="card">
-        <h3>Management Report</h3>
-
-        <p>
-          German version · Market developments,
-          competitive analysis and key findings.
-        </p>
-
-        <a class="button"
-           href="documents/Managementbericht%20Elektromobilit%CC%88t.pdf"
-           target="_blank" rel="noopener">
-          View PDF
-        </a>
-      </div>
-
-    </div>
-
-    <div class="note">
-      All documents are provided as PDF files and can be opened
-      directly from this project website.
-    </div>
-
-    <div style="margin-top:25px">
-      <a class="button"
-         href="https://github.com/dincelif/e-mobility-market-analysis-germany"
-         target="_blank" rel="noopener">
-        View GitHub Repository
+      <a
+        class="repository-link"
+        href="https://github.com/dincelif/e-mobility-market-analysis-germany"
+        target="_blank"
+        rel="noopener"
+      >
+        View Project on GitHub →
       </a>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <section id="about">
+      <h2>About the Project</h2>
 
-<!-- ABOUT -->
+      <p>
+        This is an independent personal project developed to deepen
+        practical skills in data analysis, market research, reporting
+        and AI-supported process automation.
+      </p>
 
-<section>
-  <div class="container">
-    <div class="section-label">About the Project</div>
+      <p>
+        Combining an economics background with hands-on experience in
+        controlling and reporting, the project explores how data and
+        modern AI tools can support the analysis of business and
+        market developments.
+      </p>
+    </section>
 
-    <h2>Elif Dinc</h2>
+  </main>
 
-    <p class="intro">
-      Economics student at the University of Bonn with practical experience
-      in controlling and project administration.
-      Interested in market developments, data-driven business analysis,
-      reporting and the practical application of AI tools.
-    </p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <p>© 2026 Elif Dinc · E-Mobility Market Analysis Germany</p>
-    <p>Personal analytical project · Germany</p>
-  </div>
-</footer>
+  <footer>
+    E-Mobility Market Analysis Germany · Personal Project · 2026
+  </footer>
 
 </body>
 </html>
-
